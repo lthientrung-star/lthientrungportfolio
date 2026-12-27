@@ -297,13 +297,43 @@ const exportJsonBtn = document.getElementById("exportJsonBtn");
 const importJsonInput = document.getElementById("importJsonInput");
 const resetDefaultsBtn = document.getElementById("resetDefaultsBtn");
 
-// Helpers
+// Helpers & Security Sanitizers
 function escapeHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeUrl(raw) {
+  const val = String(raw || "").trim();
+  if (!val) return "#";
+  if (val.startsWith("#") || val.startsWith("assets/")) return val;
+  if (/^(https?:\/\/|mailto:|tel:)/i.test(val)) return val;
+  return "#";
+}
+
+function safeImgSrc(raw) {
+  const val = String(raw || "").trim();
+  if (!val) return "";
+  if (val.startsWith("assets/")) return val;
+  if (/^https?:\/\//i.test(val)) return val;
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(val)) return val;
+  return "";
+}
+
+function safeEmbedUrl(raw) {
+  const normalized = normalizeEmbedUrl(raw);
+  if (!normalized) return "";
+  if (/^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com)\/embed\/[A-Za-z0-9_-]{11}(\?[^"<>]*)?$/i.test(normalized)) {
+    return normalized;
+  }
+  if (/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/preview(\?[^"<>]*)?$/i.test(normalized)) {
+    return normalized;
+  }
+  return "";
 }
 
 function slugify(text) {
@@ -551,7 +581,7 @@ function renderFeatured() {
                 ${topLinks
                   .map(
                     l => `
-                      <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="laurel-item">
+                      <a href="${escapeHtml(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer" class="laurel-item">
                         <span class="laurel-icon">✦</span>
                         <div><strong>${escapeHtml(l.label)}</strong></div>
                         <span class="ext-arrow">↗</span>
@@ -714,13 +744,13 @@ function applySectionLayout() {
             <p class="custom-sec-body">${escapeHtml(sec.body || "")}</p>
             ${
               sec.ctaLabel && sec.ctaUrl
-                ? `<a href="${escapeHtml(sec.ctaUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${escapeHtml(sec.ctaLabel)} ↗</a>`
+                ? `<a href="${escapeHtml(safeUrl(sec.ctaUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${escapeHtml(sec.ctaLabel)} ↗</a>`
                 : ""
             }
           </div>
           ${
-            sec.image
-              ? `<div class="custom-sec-media"><img src="${escapeHtml(sec.image)}" alt="${escapeHtml(sec.heading || "")}" loading="lazy" /></div>`
+            safeImgSrc(sec.image)
+              ? `<div class="custom-sec-media"><img src="${escapeHtml(safeImgSrc(sec.image))}" alt="${escapeHtml(sec.heading || "")}" loading="lazy" /></div>`
               : ""
           }
         </div>
@@ -1055,26 +1085,29 @@ function openProjectById(id, updateHash = true) {
     ...(item.highlights || []).map(h => `<span class="pill">${escapeHtml(h)}</span>`)
   ].join("");
 
+  const safeEmbed = safeEmbedUrl(item.embedUrl);
+  const safePoster = safeImgSrc(item.poster);
   const stageEl = document.getElementById("psStage");
-  if (item.embedUrl) {
+  if (safeEmbed) {
     stageEl.innerHTML = `
       <div class="ps-video-wrap">
         <iframe
-          src="${escapeHtml(item.embedUrl)}"
+          src="${escapeHtml(safeEmbed)}"
           title="${escapeHtml(item.title)}"
+          referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
         ></iframe>
       </div>
     `;
-  } else if (item.poster) {
+  } else if (safePoster) {
     stageEl.innerHTML = `
       <div class="ps-poster-stage">
-        <img src="${escapeHtml(item.poster)}" alt="Poster ${escapeHtml(item.title)}" />
+        <img src="${escapeHtml(safePoster)}" alt="Poster ${escapeHtml(item.title)}" />
       </div>
     `;
     stageEl.querySelector("img").addEventListener("click", () => {
-      openLightbox([{ src: item.poster, caption: `${item.title} — Official Poster (${item.year})` }], 0);
+      openLightbox([{ src: safePoster, caption: `${item.title} — Official Poster (${item.year})` }], 0);
     });
   } else {
     stageEl.innerHTML = "";
@@ -1115,7 +1148,7 @@ function openProjectById(id, updateHash = true) {
           .map(
             l => `
               <a
-                href="${escapeHtml(l.url)}"
+                href="${escapeHtml(safeUrl(l.url))}"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="ps-ext-link ${l.isWatch ? "is-watch" : ""}"
