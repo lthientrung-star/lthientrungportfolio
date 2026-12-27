@@ -220,6 +220,12 @@ async function persistAll(toastMsg) {
 }
 
 async function checkLocalServerHealth() {
+  const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+  if (!isLocal) {
+    localSaveAvailable = false;
+    localSaveStatus.textContent = "● Lưu trình duyệt + Xuất file";
+    return;
+  }
   try {
     const res = await fetch("/api/health", { cache: "no-store" });
     if (res.ok) {
