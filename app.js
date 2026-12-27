@@ -1894,14 +1894,16 @@ importJsonInput.addEventListener("change", async e => {
   importJsonInput.value = "";
 });
 
-toggleHideStudioBtn.addEventListener("change", () => {
-  state.hideStudioButton = toggleHideStudioBtn.checked;
-  persistAll(
-    state.hideStudioButton
-      ? "Đã ẩn nút Studio trên menu (dùng Cmd+Shift+E hoặc #studio để mở lại)"
-      : "Đã hiện lại nút ⚙ Studio trên menu"
-  );
-});
+if (toggleHideStudioBtn) {
+  toggleHideStudioBtn.addEventListener("change", () => {
+    state.hideStudioButton = toggleHideStudioBtn.checked;
+    persistAll(
+      state.hideStudioButton
+        ? "Đã ẩn nút Studio trên menu (dùng Cmd+Shift+E hoặc #studio để mở lại)"
+        : "Đã hiện lại nút ⚙ Studio trên menu"
+    );
+  });
+}
 
 resetDefaultsBtn.addEventListener("click", async () => {
   if (!confirm("Khôi phục toàn bộ danh sách về mặc định trong projects-data.js?")) return;

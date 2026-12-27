@@ -46,14 +46,6 @@
           <span class="rec-dot"></span>
           <span id="timecode">00:00:00:00</span>
         </span>
-        <button
-          type="button"
-          class="studio-trigger-btn"
-          id="openStudioHeaderBtn"
-          title="Studio Settings — Thêm & chỉnh sửa dự án (Cmd/Ctrl + Shift + E)"
-        >
-          ⚙ Studio
-        </button>
         <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">
           <span></span>
           <span></span>
@@ -72,9 +64,6 @@
         <a href="#cr3w" class="mobile-link">05. CR3W Production</a>
         <a href="#contact" class="mobile-link">06. Contact &amp; Booking</a>
       </div>
-      <button type="button" class="mobile-link mobile-studio-btn" id="openStudioMobileBtn">
-        ⚙ Studio Settings (Thêm / Sửa dự án)
-      </button>
     </div>
   </header>
 
@@ -439,7 +428,13 @@
       <span>·</span>
       <a href="https://www.behance.net/crewproduction" target="_blank" rel="noopener noreferrer">Behance</a>
       <span>·</span>
-      <button type="button" class="footer-studio-link" id="openStudioFooterBtn">⚙ Studio Settings</button>
+      <button
+        type="button"
+        class="footer-studio-link copy-trigger"
+        data-copy="https://lthientrung-star.github.io/lthientrungportfolio/"
+      >
+        ⧉ Copy Portfolio Link
+      </button>
     </div>
   </footer>
 
@@ -452,9 +447,6 @@
         </button>
         <span class="ps-counter" id="psCounter">01 / 16</span>
         <div class="ps-top-actions">
-          <button type="button" class="ps-icon-btn" id="psEditThisBtn" title="Chỉnh sửa dự án này trong Studio">
-            ✎ Sửa
-          </button>
           <button type="button" class="ps-icon-btn" id="psShareBtn" title="Copy đường dẫn dự án">
             ⧉ Share
           </button>
@@ -967,15 +959,20 @@
             </div>
 
             <div class="storage-card">
-              <span class="block-label">02 // HIỂN THỊ KHI GỬI KHÁCH HÀNG</span>
-              <h3>Chế độ ẩn nút Studio trên thanh menu</h3>
+              <span class="block-label">02 // CHẾ ĐỘ CHỈ XEM CHO KHÁCH (VIEW-ONLY BIO LINK)</span>
+              <h3>Link công khai chỉ xem — mở Studio riêng bằng phím tắt</h3>
               <p>
-                Khi bạn xuất bản web gửi cho nhà sản xuất/khách hàng, có thể ẩn nút <code>⚙ Studio</code> trên thanh điều hướng. Bạn vẫn mở lại được bất cứ lúc nào bằng tổ hợp phím <code>Cmd+Shift+E</code> (hoặc <code>Ctrl+Shift+E</code>), nút ở chân trang hoặc thêm <code>#studio</code> vào cuối địa chỉ web.
+                Mọi nút <code>Studio Settings</code> và <code>Sửa</code> đã được gỡ hoàn toàn khỏi giao diện công khai để bạn gắn link lên Bio Facebook / Instagram an tâm tuyệt đối. Khách chỉ có thể xem dự án, phát video và copy link chia sẻ — không thể chỉnh sửa dữ liệu gốc trên GitHub của bạn. Riêng bạn chỉ cần nhấn <code>Cmd + Shift + E</code> (macOS) hoặc <code>Ctrl + Shift + E</code> (Windows) để mở bảng quản trị này.
               </p>
-              <label class="cat-check" style="margin-top:14px;">
-                <input type="checkbox" id="toggleHideStudioBtn" />
-                Ẩn nút ⚙ Studio trên thanh điều hướng trên cùng
-              </label>
+              <div class="actions" style="margin-top:14px;">
+                <button
+                  type="button"
+                  class="btn btn-ghost copy-trigger"
+                  data-copy="https://lthientrung-star.github.io/lthientrungportfolio/"
+                >
+                  ⧉ Copy Link Portfolio công khai
+                </button>
+              </div>
             </div>
 
             <div class="storage-card">
