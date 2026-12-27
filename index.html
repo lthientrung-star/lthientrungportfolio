@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LÊ THIỆN TRUNG — Director · Editor · DOP · Gaffer | CR3W Production</title>
+  <meta
+    name="description"
+    content="Portfolio chính thức của Lê Thiện Trung — Director, Editor, DOP / Camera Operator & Gaffer thuộc nhóm CR3W Production tại TP. Hồ Chí Minh."
+  />
+  <link rel="icon" type="image/jpeg" href="assets/cr3w-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="logo-wrap">
+        <img src="assets/cr3w-logo.jpg" alt="CR3W Production Logo" class="logo-img" />
+        <div class="logo-stack">
+          <span class="logo-text">LÊ THIỆN TRUNG</span>
+          <span class="logo-sub">CR3W PRODUCTION</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#featured">Featured</a>
+        <a href="#work">Selected Works</a>
+        <a href="#credits">TV Credits</a>
+        <a href="#about">Profile</a>
+        <a href="#cr3w">CR3W</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="rec-pill" title="Live 24fps Cinema Timecode">
+          <span class="rec-dot"></span>
+          <span id="timecode">00:00:00:00</span>
+        </span>
+        <button
+          type="button"
+          class="studio-trigger-btn"
+          id="openStudioHeaderBtn"
+          title="Studio Settings — Thêm & chỉnh sửa dự án (Cmd/Ctrl + Shift + E)"
+        >
+          ⚙ Studio
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <a href="#featured" class="mobile-link">01. Featured Film</a>
+      <a href="#work" class="mobile-link">02. Selected Works</a>
+      <a href="#credits" class="mobile-link">03. TV Show Credits</a>
+      <a href="#about" class="mobile-link">04. Profile &amp; Experience</a>
+      <a href="#cr3w" class="mobile-link">05. CR3W Production</a>
+      <a href="#contact" class="mobile-link">06. Contact &amp; Booking</a>
+      <button type="button" class="mobile-link mobile-studio-btn" id="openStudioMobileBtn">
+        ⚙ Studio Settings (Thêm / Sửa dự án)
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow">DIRECTOR • EDITOR • DOP • GAFFER // HCMC</span>
+        <h1 class="monumental">
+          Lê Thiện<br />
+          <span class="italic-glow">Trung</span>
+        </h1>
+        <p class="hero-desc">
+          Hands-on production crew thuộc <strong>CR3W Production</strong>. Kinh nghiệm thực chiến từ tiền kỳ đến hậu kỳ:
+          dựng phim (Editor), quay phim (DOP / Camera Operator), ánh sáng (Gaffer / AC) và đạo diễn phim ngắn.
+        </p>
+
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <span class="metric-val" id="heroProjectCount">16+</span>
+            <span class="metric-label">Dự án Phim &amp; Commercial</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">06</span>
+            <span class="metric-label">TV Shows (Zoom Media)</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">10+</span>
+            <span class="metric-label">LHP &amp; Giải thưởng</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a href="#work" class="btn btn-primary">
+            ▶ Khám phá Selected Works
+          </a>
+          <a href="#featured" class="btn btn-ghost">
+            ✦ Phim nổi bật
+          </a>
+          <button type="button" class="btn btn-ghost copy-trigger" data-copy="lthientrung@gmail.com">
+            ⧉ lthientrung@gmail.com
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Tilted CRT Stage with real CR3W Banner -->
+      <div class="crt-stage" id="crtStage">
+        <div class="crt-card" id="crtCard">
+          <div class="crt-screen-wrap">
+            <img src="assets/cr3w-banner.png" alt="CR3W Production CRT Banner" class="crt-banner-img" />
+            <div class="crt-hud-top">
+              <span>CH-01 // AV</span>
+              <span>24FPS</span>
+            </div>
+          </div>
+          <div class="crt-caption">
+            <span>CR3W PRODUCTION</span>
+            <span>EST. 2022 • HCMC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Film Strip Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>CR3W PRODUCTION ★ NGƯỜI MẸ CỦA CON NỢ ★ HOW AN APOCALYPSE ENDS ★ HERITAGE FASHION ICONS ★ WECHOICE AWARDS ★ HILTON SAIGON ★ ANH TRAI SAY HI ★ RAP VIỆT ★ HCMC ★</span>
+        <span>CR3W PRODUCTION ★ NGƯỜI MẸ CỦA CON NỢ ★ HOW AN APOCALYPSE ENDS ★ HERITAGE FASHION ICONS ★ WECHOICE AWARDS ★ HILTON SAIGON ★ ANH TRAI SAY HI ★ RAP VIỆT ★ HCMC ★</span>
+      </div>
+    </div>
+
+    <!-- Dynamic Featured Film Spotlight -->
+    <section id="featured" class="section container reveal">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker" id="featuredKicker">SPOTLIGHT // 2026</span>
+          <h2 class="sec-title">Featured <em class="accent-italic">Project</em></h2>
+        </div>
+        <span class="sec-meta-tag" id="featuredMetaTag">DIRECTED &amp; EDITED BY LÊ THIỆN TRUNG</span>
+      </div>
+
+      <article class="featured-card" id="featuredCard"></article>
+    </section>
+
+    <!-- Selected Works Archive -->
+    <section id="work" class="section container reveal">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">STANDALONE PORTFOLIO // 2024 — 2026</span>
+          <h2 class="sec-title">Selected <em class="accent-italic">Works</em></h2>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Lọc dự án theo vai trò">
+          <button type="button" class="filter-btn active" data-filter="all">
+            Tất cả <span class="f-count" data-count="all"></span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="editor">
+            Editor <span class="f-count" data-count="editor"></span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="camera">
+            DOP &amp; Cam Op <span class="f-count" data-count="camera"></span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="gaffer">
+            Gaffer &amp; AC <span class="f-count" data-count="gaffer"></span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="film">
+            Phim ngắn <span class="f-count" data-count="film"></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="section-hint">Nhấn vào bất kỳ dự án nào để xem chi tiết đầy đủ, phát video trực tiếp và duyệt thư viện khung hình (stills).</p>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- Broadcast & TV Show Credits -->
+    <section id="credits" class="section container reveal">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">BROADCAST // ZOOM MEDIA (2023 — 2025)</span>
+          <h2 class="sec-title">TV Show <em class="accent-italic">Credits</em></h2>
+        </div>
+        <span class="sec-meta-tag">POSITION: ASSISTANT CAMERA</span>
+      </div>
+
+      <div class="broadcast-panel">
+        <div class="broadcast-header">
+          <span class="rec-mini"><span class="rec-dot"></span> ON-SET BROADCAST LOG</span>
+          <span>ZOOM MEDIA — HO CHI MINH CITY</span>
+        </div>
+
+        <div class="tv-grid">
+          <div class="tv-item">
+            <span class="tv-ch">CH-01</span>
+            <h3>Anh Trai Say Hi</h3>
+            <span class="tv-meta">Mùa 1 · Assistant Camera</span>
+          </div>
+          <div class="tv-item">
+            <span class="tv-ch">CH-02</span>
+            <h3>Anh Trai Vượt Ngàn Chông Gai</h3>
+            <span class="tv-meta">Mùa 1 · Assistant Camera</span>
+          </div>
+          <div class="tv-item">
+            <span class="tv-ch">CH-03</span>
+            <h3>Rap Việt</h3>
+            <span class="tv-meta">Mùa 3 · Assistant Camera</span>
+          </div>
+          <div class="tv-item">
+            <span class="tv-ch">CH-04</span>
+            <h3>Em Xinh Say Hi</h3>
+            <span class="tv-meta">TV Show · Assistant Camera</span>
+          </div>
+          <div class="tv-item">
+            <span class="tv-ch">CH-05</span>
+            <h3>Chiến Sĩ Quả Cảm</h3>
+            <span class="tv-meta">TV Show · Assistant Camera</span>
+          </div>
+          <div class="tv-item">
+            <span class="tv-ch">CH-06</span>
+            <h3>Gia Đình Haha</h3>
+            <span class="tv-meta">TV Show · Assistant Camera</span>
+          </div>
+        </div>
+
+        <div class="bts-strip">
+          <div class="bts-strip-head">
+            <span class="block-label" style="margin-bottom:0;">ON-SET BEHIND THE SCENES // ZOOM MEDIA</span>
+            <span class="bts-hint">Nhấn ảnh để phóng to</span>
+          </div>
+          <div class="bts-grid">
+            <figure class="bts-photo" data-lightbox-src="assets/projects/zoom-bts-1.jpg" data-lightbox-caption="Zoom Media TV Show — Behind the Scenes (Assistant Camera)">
+              <img src="assets/projects/zoom-bts-1.jpg" alt="Hậu trường quay TV Show Zoom Media 1" loading="lazy" />
+            </figure>
+            <figure class="bts-photo" data-lightbox-src="assets/projects/zoom-bts-2.png" data-lightbox-caption="Zoom Media TV Show — On-set Production">
+              <img src="assets/projects/zoom-bts-2.png" alt="Hậu trường quay TV Show Zoom Media 2" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Profile, Experience & Education -->
+    <section id="about" class="section container reveal">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">DOSSIER // PROFILE</span>
+          <h2 class="sec-title">About &amp; <em class="accent-italic">Experience</em></h2>
+        </div>
+        <span class="sec-meta-tag">HO CHI MINH CITY, VIETNAM</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="portrait-col">
+          <div class="portrait-frame viewfinder">
+            <img
+              src="assets/portrait.png"
+              alt="Lê Thiện Trung trên phim trường"
+              class="portrait-img"
+              loading="lazy"
+            />
+            <span class="vf-tag vf-tl">ISO 800</span>
+            <span class="vf-tag vf-tr">24FPS</span>
+            <span class="vf-tag vf-bl">HCMC • VN</span>
+          </div>
+
+          <div class="skills-box">
+            <span class="block-label">CORE SKILLS</span>
+            <div class="skill-tags">
+              <span>Film Directing</span>
+              <span>Video Editing</span>
+              <span>Cinematography (DOP)</span>
+              <span>Camera Operation</span>
+              <span>Lighting &amp; Gaffer</span>
+              <span>Assistant Camera</span>
+              <span>Equipment Handling</span>
+              <span>Footage Management</span>
+              <span>On-set Workflows</span>
+              <span>Post-Production</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dossier-col">
+          <blockquote class="dossier-quote">
+            “Skilled in camera &amp; lighting setup, equipment handling, footage management, on-set workflows, and post-production.”
+          </blockquote>
+
+          <div class="timeline-group">
+            <span class="block-label">WORK EXPERIENCE</span>
+            <div class="timeline">
+              <div class="tl-item">
+                <span class="tl-year">2024 — NOW</span>
+                <div class="tl-body">
+                  <h3>Freelance Editor &amp; Camera Operator</h3>
+                  <p>Ho Chi Minh City, Vietnam · Phim ngắn, TVC thương mại, MV &amp; nội dung mạng xã hội.</p>
+                </div>
+              </div>
+
+              <div class="tl-item">
+                <span class="tl-year">2025 — 2026</span>
+                <div class="tl-body">
+                  <h3>Video Editor — MOCO &amp; Tatler</h3>
+                  <p>Ho Chi Minh City, Vietnam · Dựng hậu kỳ các chiến dịch thời trang &amp; thương hiệu (Grand Hour, Heritage Fashion Icons...).</p>
+                </div>
+              </div>
+
+              <div class="tl-item">
+                <span class="tl-year">2023 — 2025</span>
+                <div class="tl-body">
+                  <h3>Freelance Camera Assistant — Zoom Media</h3>
+                  <p>Ho Chi Minh City, Vietnam · Hỗ trợ máy quay trên trường quay các đại show truyền hình hàng đầu.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-group">
+            <span class="block-label">EDUCATION</span>
+            <div class="timeline">
+              <div class="tl-item">
+                <span class="tl-year">2021 — 2026</span>
+                <div class="tl-body">
+                  <h3>Media Production &amp; Management</h3>
+                  <p>Đại học Hoa Sen (Hoa Sen University) — TP. Hồ Chí Minh, Việt Nam</p>
+                </div>
+              </div>
+
+              <div class="tl-item">
+                <span class="tl-year">2019 — 2020</span>
+                <div class="tl-body">
+                  <h3>Graphic Design</h3>
+                  <p>George Brown College — Toronto, Canada</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="role-quick-nav">
+            <span class="block-label">XEM DỰ ÁN THEO VAI TRÒ NGAY TRÊN WEB</span>
+            <div class="role-links-row">
+              <button type="button" class="role-link role-jump-btn" data-jump-filter="editor">
+                <span>💻 Editor <span class="f-count" data-count="editor"></span></span>
+                <span>→</span>
+              </button>
+              <button type="button" class="role-link role-jump-btn" data-jump-filter="camera">
+                <span>📹 DOP | Cam Op <span class="f-count" data-count="camera"></span></span>
+                <span>→</span>
+              </button>
+              <button type="button" class="role-link role-jump-btn" data-jump-filter="gaffer">
+                <span>💡 Gaffer | AC <span class="f-count" data-count="gaffer"></span></span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CR3W Production Collective Section -->
+    <section id="cr3w" class="section container reveal">
+      <div class="cr3w-showcase">
+        <div class="cr3w-left">
+          <div class="cr3w-identity">
+            <img src="assets/cr3w-logo.jpg" alt="CR3W Production Emblem" class="cr3w-avatar" />
+            <div>
+              <span class="sec-kicker">COLLECTIVE // SINCE 2022</span>
+              <h2 class="cr3w-title">CR3W <em class="accent-italic">Production</em></h2>
+            </div>
+          </div>
+
+          <p class="cr3w-bio">
+            “Phi hành đoàn quay dựng nhận sản xuất các thể loại sản phẩm truyền thông nghe nhìn với tất cả các giai đoạn.”
+          </p>
+          <p class="cr3w-sub">
+            Từ phim ngắn độc lập chinh chiến các liên hoan phim châu Á đến TVC, MV và dự án sáng tạo — CR3W vận hành trọn gói tiền kỳ, sản xuất và hậu kỳ tại TP. Hồ Chí Minh.
+          </p>
+
+          <div class="cr3w-links">
+            <a
+              href="https://www.facebook.com/crewproduction.2022"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Facebook CR3W ↗
+            </a>
+            <a
+              href="https://www.instagram.com/cr3wproduction/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              Instagram ↗
+            </a>
+            <a
+              href="https://www.behance.net/crewproduction"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              Behance ↗
+            </a>
+            <button
+              type="button"
+              class="btn btn-ghost copy-trigger"
+              data-copy="crewproduction.since2022@gmail.com"
+            >
+              ⧉ Email CR3W
+            </button>
+          </div>
+        </div>
+
+        <div class="cr3w-right">
+          <div class="cr3w-banner-frame">
+            <img src="assets/cr3w-banner.png" alt="CR3W Production Banner" loading="lazy" />
+          </div>
+          <div class="cr3w-meta-bar">
+            <span>HO CHI MINH CITY, VN</span>
+            <span>crewproduction.since2022@gmail.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container reveal">
+      <div class="contact-box">
+        <span class="sec-kicker">BOOKING &amp; COLLABORATION // OPEN FOR PROJECTS</span>
+        <h2 class="contact-heading">
+          Cùng tạo nên <em class="accent-italic">khung hình tiếp theo.</em>
+        </h2>
+        <p class="contact-sub">
+          Nhận hợp tác dự án Đạo diễn, Dựng phim (Editor), Quay phim (DOP / Camera Op) và Ánh sáng (Gaffer / AC) tại TP. Hồ Chí Minh và các dự án quốc tế.
+        </p>
+
+        <div class="contact-cards">
+          <button type="button" class="contact-card copy-trigger" data-copy="lthientrung@gmail.com">
+            <span class="cc-label">EMAIL CÁ NHÂN (CLICK TO COPY)</span>
+            <span class="cc-val">lthientrung@gmail.com</span>
+          </button>
+
+          <button type="button" class="contact-card copy-trigger" data-copy="0346511650">
+            <span class="cc-label">ĐIỆN THOẠI (CLICK TO COPY)</span>
+            <span class="cc-val">0346 511 650</span>
+          </button>
+
+          <a
+            href="https://www.facebook.com/le.thien.trung.19826"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+          >
+            <span class="cc-label">FACEBOOK CÁ NHÂN</span>
+            <span class="cc-val">Lê Thiện Trung ↗</span>
+          </a>
+
+          <a
+            href="https://www.facebook.com/crewproduction.2022"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+          >
+            <span class="cc-label">PRODUCTION COLLECTIVE</span>
+            <span class="cc-val">CR3W Production ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>© 2026 Lê Thiện Trung — CR3W Production • Ho Chi Minh City, Vietnam</span>
+    <div class="footer-links">
+      <a href="mailto:lthientrung@gmail.com">Email</a>
+      <span>·</span>
+      <a href="https://www.facebook.com/le.thien.trung.19826" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <span>·</span>
+      <a href="https://www.facebook.com/crewproduction.2022" target="_blank" rel="noopener noreferrer">CR3W Facebook</a>
+      <span>·</span>
+      <a href="https://www.instagram.com/cr3wproduction/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <span>·</span>
+      <a href="https://www.behance.net/crewproduction" target="_blank" rel="noopener noreferrer">Behance</a>
+      <span>·</span>
+      <button type="button" class="footer-studio-link" id="openStudioFooterBtn">⚙ Studio Settings</button>
+    </div>
+  </footer>
+
+  <!-- Full-Page Standalone Project Detail Overlay -->
+  <div class="project-sheet-bg" id="projectSheetBg" role="dialog" aria-modal="true" aria-labelledby="psTitle">
+    <div class="project-sheet" id="projectSheet">
+      <div class="ps-topbar">
+        <button type="button" class="ps-back-btn" id="psBackBtn">
+          ← Quay lại Portfolio
+        </button>
+        <span class="ps-counter" id="psCounter">01 / 16</span>
+        <div class="ps-top-actions">
+          <button type="button" class="ps-icon-btn" id="psEditThisBtn" title="Chỉnh sửa dự án này trong Studio">
+            ✎ Sửa
+          </button>
+          <button type="button" class="ps-icon-btn" id="psShareBtn" title="Copy đường dẫn dự án">
+            ⧉ Share
+          </button>
+          <button type="button" class="ps-icon-btn" id="psCloseBtn" aria-label="Đóng chi tiết dự án">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="ps-content" id="psContent">
+        <div class="ps-header">
+          <div class="ps-kicker" id="psKicker"></div>
+          <h2 class="ps-title" id="psTitle"></h2>
+          <div class="ps-role-badges" id="psBadges"></div>
+        </div>
+
+        <!-- Primary Video Embed or Featured Poster -->
+        <div class="ps-stage" id="psStage"></div>
+
+        <!-- Meta Specs + Synopsis Grid -->
+        <div class="ps-overview">
+          <div class="ps-story" id="psStory"></div>
+          <aside class="ps-specs" id="psSpecs"></aside>
+        </div>
+
+        <!-- Watch Links / Festivals / Achievements -->
+        <div class="ps-links-section" id="psLinksSection"></div>
+
+        <!-- Multi-Chapter / Stills Gallery -->
+        <div class="ps-gallery-section" id="psGallerySection"></div>
+
+        <!-- Previous / Next Project Navigation -->
+        <nav class="ps-pager" aria-label="Điều hướng dự án">
+          <button type="button" class="ps-pager-btn" id="psPrevBtn">
+            <span class="pager-dir">← DỰ ÁN TRƯỚC</span>
+            <strong id="psPrevTitle"></strong>
+          </button>
+          <button type="button" class="ps-pager-btn ps-pager-next" id="psNextBtn">
+            <span class="pager-dir">DỰ ÁN TIẾP THEO →</span>
+            <strong id="psNextTitle"></strong>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Studio Settings & Project Manager Drawer -->
+  <div class="studio-bg" id="studioBg" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+    <div class="studio-panel">
+      <div class="studio-topbar">
+        <div>
+          <span class="studio-kicker">STUDIO CMS // PORTFOLIO SETTINGS</span>
+          <h2 class="studio-title" id="studioTitle">Quản lý &amp; Thêm dự án</h2>
+        </div>
+        <div class="studio-top-right">
+          <span class="save-status-pill" id="localSaveStatus">Đang kiểm tra lưu trữ...</span>
+          <button type="button" class="ps-icon-btn" id="closeStudioBtn" aria-label="Đóng Studio Settings">✕</button>
+        </div>
+      </div>
+
+      <div class="studio-tabs" role="tablist">
+        <button type="button" class="studio-tab active" data-studio-tab="list">
+          📂 Danh sách dự án (<span id="studioCount">16</span>)
+        </button>
+        <button type="button" class="studio-tab" data-studio-tab="form" id="studioFormTabBtn">
+          ＋ Thêm / Sửa dự án
+        </button>
+        <button type="button" class="studio-tab" data-studio-tab="storage">
+          💾 Xuất bản &amp; Cài đặt
+        </button>
+      </div>
+
+      <div class="studio-body">
+        <!-- TAB 1: Project List & Reorder -->
+        <div class="studio-pane active" id="studioPaneList">
+          <div class="studio-toolbar">
+            <input
+              type="search"
+              id="studioSearchInput"
+              class="studio-input"
+              placeholder="Tìm nhanh theo tên dự án, vai trò, năm..."
+            />
+            <select id="studioCatFilter" class="studio-select" aria-label="Lọc theo mục">
+              <option value="all">Tất cả các mục</option>
+              <option value="editor">Editor</option>
+              <option value="camera">DOP &amp; Cam Op</option>
+              <option value="gaffer">Gaffer &amp; AC</option>
+              <option value="film">Phim ngắn</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="studioNewProjectBtn">
+              ＋ Thêm phim / dự án mới
+            </button>
+          </div>
+
+          <div class="studio-list" id="studioProjectList"></div>
+        </div>
+
+        <!-- TAB 2: Add / Edit Project Form -->
+        <div class="studio-pane" id="studioPaneForm">
+          <form id="projectEditorForm" class="studio-form">
+            <input type="hidden" id="pfEditId" />
+
+            <div class="form-banner">
+              <strong id="formModeTitle">Thêm dự án mới vào Portfolio</strong>
+              <button type="button" class="ps-icon-btn" id="resetFormBtn">↺ Làm mới form</button>
+            </div>
+
+            <div class="form-grid-2">
+              <label class="form-field">
+                <span>Tên dự án *</span>
+                <input type="text" id="pfTitle" class="studio-input" required placeholder="VD: Phim ngắn mới 2026" />
+              </label>
+
+              <label class="form-field">
+                <span>Năm *</span>
+                <input type="text" id="pfYear" class="studio-input" required value="2026" placeholder="VD: 2026" />
+              </label>
+            </div>
+
+            <div class="form-grid-3">
+              <label class="form-field">
+                <span>Loại hình (Nhãn trên thẻ) *</span>
+                <input type="text" id="pfTypeLabel" class="studio-input" required value="SHORT FILM" list="typeLabelPresets" />
+                <datalist id="typeLabelPresets">
+                  <option value="SHORT FILM"></option>
+                  <option value="COMMERCIAL"></option>
+                  <option value="MUSIC VIDEO"></option>
+                  <option value="DANCE VIDEO"></option>
+                  <option value="FASHION TVC"></option>
+                  <option value="DOCUMENTARY"></option>
+                  <option value="INTERVIEW"></option>
+                </datalist>
+              </label>
+
+              <label class="form-field">
+                <span>Vai trò của bạn *</span>
+                <input type="text" id="pfRole" class="studio-input" required placeholder="VD: Director & Editor" />
+              </label>
+
+              <label class="form-field">
+                <span>Định dạng / Thời lượng *</span>
+                <input type="text" id="pfFormat" class="studio-input" required placeholder="VD: ~15 mins • Drama" />
+              </label>
+            </div>
+
+            <div class="form-grid-2">
+              <label class="form-field">
+                <span>Đơn vị sản xuất / Khách hàng</span>
+                <input type="text" id="pfClient" class="studio-input" placeholder="VD: CR3W Production" />
+              </label>
+
+              <label class="form-field">
+                <span>Thẻ nổi bật (cách nhau dấu phẩy)</span>
+                <input type="text" id="pfHighlights" class="studio-input" placeholder="VD: CR3W 2026, Festival, 4K" />
+              </label>
+            </div>
+
+            <!-- Categories Checkboxes -->
+            <div class="form-field">
+              <span>Hiển thị trong các mục (chọn 1 hoặc nhiều) *</span>
+              <div class="cat-check-group">
+                <label class="cat-check"><input type="checkbox" name="pfCats" value="editor" /> 💻 Editor</label>
+                <label class="cat-check"><input type="checkbox" name="pfCats" value="camera" /> 📹 DOP &amp; Cam Op</label>
+                <label class="cat-check"><input type="checkbox" name="pfCats" value="gaffer" /> 💡 Gaffer &amp; AC</label>
+                <label class="cat-check"><input type="checkbox" name="pfCats" value="film" /> 🎬 Phim ngắn</label>
+              </div>
+            </div>
+
+            <label class="cat-check pin-featured-check">
+              <input type="checkbox" id="pfPinFeatured" />
+              ✦ Ghim dự án này lên mục <strong>Featured Project</strong> nổi bật đầu trang
+            </label>
+
+            <label class="form-field">
+              <span>Tóm tắt dự án (Tiếng Việt) *</span>
+              <textarea id="pfDesc" class="studio-textarea" rows="3" required placeholder="Mô tả nội dung phim, phong cách hình ảnh hoặc vai trò của bạn..."></textarea>
+            </label>
+
+            <label class="form-field">
+              <span>Logline / Ghi chú Tiếng Anh (tuỳ chọn)</span>
+              <textarea id="pfEnNote" class="studio-textarea" rows="2" placeholder="English synopsis or director's note (optional)..."></textarea>
+            </label>
+
+            <!-- Smart Video Embed -->
+            <label class="form-field">
+              <span>Link Video phát trực tiếp (YouTube / YouTube Shorts / Google Drive)</span>
+              <input
+                type="url"
+                id="pfEmbedInput"
+                class="studio-input"
+                placeholder="Dán link YouTube hoặc Google Drive bất kỳ — tự động chuyển sang trình phát Embed"
+              />
+              <small class="field-tip" id="embedPreviewHint">Hỗ trợ: youtube.com/watch?v=..., youtu.be/..., youtube.com/shorts/..., drive.google.com/file/d/...</small>
+            </label>
+
+            <!-- Cover / Poster Image -->
+            <div class="form-section-box">
+              <div class="form-box-head">
+                <span>Ảnh bìa / Poster dự án</span>
+                <label class="upload-pill">
+                  ⬆ Chọn ảnh từ máy
+                  <input type="file" id="pfCoverFile" accept="image/*" hidden />
+                </label>
+              </div>
+              <input
+                type="text"
+                id="pfCover"
+                class="studio-input"
+                placeholder="Đường dẫn ảnh (VD: assets/projects/phim-moi.png) hoặc chọn file ở nút bên phải"
+              />
+              <label class="cat-check" style="margin-top:10px;">
+                <input type="checkbox" id="pfUseAsPoster" />
+                Hiển thị ảnh này dạng Poster lớn trong trang chi tiết (phù hợp với phim ngắn)
+              </label>
+              <div class="cover-preview-box" id="pfCoverPreview"></div>
+            </div>
+
+            <!-- Stills Manager -->
+            <div class="form-section-box">
+              <div class="form-box-head">
+                <span>Thư viện ảnh Stills / Hậu trường (<span id="pfStillsCount">0</span> ảnh)</span>
+                <label class="upload-pill">
+                  ⬆ Thêm nhiều ảnh từ máy
+                  <input type="file" id="pfStillsFiles" accept="image/*" multiple hidden />
+                </label>
+              </div>
+              <div class="inline-add-row">
+                <input type="text" id="pfStillUrlInput" class="studio-input" placeholder="Hoặc dán đường dẫn/URL ảnh still..." />
+                <button type="button" class="btn btn-ghost" id="pfAddStillUrlBtn">＋ Thêm</button>
+              </div>
+              <div class="editor-stills-list" id="pfStillsList"></div>
+            </div>
+
+            <!-- Links / Festivals Manager -->
+            <div class="form-section-box">
+              <div class="form-box-head">
+                <span>Liên kết xem ngoài / Giải thưởng Liên hoan phim</span>
+                <button type="button" class="upload-pill" id="pfAddLinkBtn">＋ Thêm liên kết</button>
+              </div>
+              <div class="editor-links-list" id="pfLinksList"></div>
+            </div>
+
+            <div class="form-submit-bar">
+              <button type="submit" class="btn btn-primary" id="pfSaveBtn">
+                💾 Lưu dự án vào Portfolio
+              </button>
+              <button type="button" class="btn btn-ghost" id="pfCancelBtn">
+                Huỷ &amp; quay lại danh sách
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 3: Publish / Export / Settings -->
+        <div class="studio-pane" id="studioPaneStorage">
+          <div class="storage-grid">
+            <div class="storage-card">
+              <span class="block-label">01 // LƯU VĨNH VIỄN VÀO MÃ NGUỒN</span>
+              <h3>Cập nhật trực tiếp file dự án</h3>
+              <p>
+                Mọi dự án bạn thêm/sửa đã tự lưu ngay trong trình duyệt. Nhấn nút dưới để ghi đè thẳng vào file
+                <code>projects-data.js</code> trong thư mục web (khi chạy trên máy cá nhân) hoặc tải file về để up lên GitHub Pages / Vercel.
+              </p>
+              <div class="actions" style="margin-top:16px;">
+                <button type="button" class="btn btn-primary" id="saveToDiskBtn">
+                  💾 Ghi vào file projects-data.js
+                </button>
+                <button type="button" class="btn btn-ghost" id="downloadDataJsBtn">
+                  ⬇ Tải file projects-data.js
+                </button>
+              </div>
+            </div>
+
+            <div class="storage-card">
+              <span class="block-label">02 // HIỂN THỊ KHI GỬI KHÁCH HÀNG</span>
+              <h3>Chế độ ẩn nút Studio trên thanh menu</h3>
+              <p>
+                Khi bạn xuất bản web gửi cho nhà sản xuất/khách hàng, có thể ẩn nút <code>⚙ Studio</code> trên thanh điều hướng. Bạn vẫn mở lại được bất cứ lúc nào bằng tổ hợp phím <code>Cmd+Shift+E</code> (hoặc <code>Ctrl+Shift+E</code>), nút ở chân trang hoặc thêm <code>#studio</code> vào cuối địa chỉ web.
+              </p>
+              <label class="cat-check" style="margin-top:14px;">
+                <input type="checkbox" id="toggleHideStudioBtn" />
+                Ẩn nút ⚙ Studio trên thanh điều hướng trên cùng
+              </label>
+            </div>
+
+            <div class="storage-card">
+              <span class="block-label">03 // SAO LƯU &amp; KHÔI PHỤC</span>
+              <h3>Backup JSON / Khôi phục mặc định</h3>
+              <p>
+                Xuất bản sao lưu JSON trước khi chỉnh sửa lớn, nhập lại từ máy khác, hoặc khôi phục về danh sách gốc từ file <code>projects-data.js</code>.
+              </p>
+              <div class="actions" style="margin-top:16px;">
+                <button type="button" class="btn btn-ghost" id="exportJsonBtn">⬇ Xuất JSON</button>
+                <label class="btn btn-ghost" style="cursor:pointer;">
+                  ⬆ Nhập JSON
+                  <input type="file" id="importJsonInput" accept="application/json" hidden />
+                </label>
+                <button type="button" class="btn btn-danger-ghost" id="resetDefaultsBtn">↺ Khôi phục mặc định</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Still Lightbox -->
+  <div class="lightbox-bg" id="lightboxBg" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Đóng ảnh">✕</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Ảnh tiếp theo">›</button>
+  </div>
+
+  <!-- Copy / Save Notification Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="projects-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
