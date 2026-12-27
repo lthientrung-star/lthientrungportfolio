@@ -19,7 +19,8 @@ function normalizeSections(input) {
   const seen = new Set();
   if (Array.isArray(input)) {
     input.forEach(item => {
-      if (item && byId.has(item.id) && !seen.has(item.id)) {
+      if (!item || !item.id || seen.has(item.id)) return;
+      if (byId.has(item.id)) {
         const def = byId.get(item.id);
         result.push({
           id: def.id,
@@ -28,6 +29,21 @@ function normalizeSections(input) {
           visible: item.visible !== false
         });
         seen.add(def.id);
+      } else if (item.isCustom) {
+        result.push({
+          id: item.id,
+          isCustom: true,
+          label: item.label || item.heading || "Mục tuỳ chỉnh",
+          navLabel: item.navLabel || item.heading || "Custom",
+          kicker: item.kicker || "CUSTOM SECTION",
+          heading: item.heading || "Mục nội dung mới",
+          body: item.body || "",
+          image: item.image || "",
+          ctaLabel: item.ctaLabel || "",
+          ctaUrl: item.ctaUrl || "",
+          visible: item.visible !== false
+        });
+        seen.add(item.id);
       }
     });
   }
@@ -110,6 +126,10 @@ const DEFAULT_PROFILE = {
     "Phi hành đoàn quay dựng nhận sản xuất các thể loại sản phẩm truyền thông nghe nhìn với tất cả các giai đoạn.",
   cr3wSub:
     "Từ phim ngắn độc lập chinh chiến các liên hoan phim châu Á đến TVC, MV và dự án sáng tạo — CR3W vận hành trọn gói tiền kỳ, sản xuất và hậu kỳ tại TP. Hồ Chí Minh.",
+  cr3wLogo: "assets/cr3w-logo.jpg",
+  cr3wBanner: "assets/cr3w-banner.png",
+  cr3wKicker: "COLLECTIVE // SINCE 2022",
+  cr3wHeading: "CR3W Production",
   cr3wEmail: "crewproduction.since2022@gmail.com",
   cr3wFacebook: "https://www.facebook.com/crewproduction.2022",
   cr3wInstagram: "https://www.instagram.com/cr3wproduction/",
@@ -118,9 +138,25 @@ const DEFAULT_PROFILE = {
   phone: "0346511650",
   phoneDisplay: "0346 511 650",
   facebook: "https://www.facebook.com/le.thien.trung.19826",
+  contactKicker: "BOOKING & COLLABORATION // OPEN FOR PROJECTS",
   contactHeading: "Cùng tạo nên khung hình tiếp theo.",
   contactSub:
-    "Nhận hợp tác dự án Đạo diễn, Dựng phim (Editor), Quay phim (DOP / Camera Op) và Ánh sáng (Gaffer / AC) tại TP. Hồ Chí Minh và các dự án quốc tế."
+    "Nhận hợp tác dự án Đạo diễn, Dựng phim (Editor), Quay phim (DOP / Camera Op) và Ánh sáng (Gaffer / AC) tại TP. Hồ Chí Minh và các dự án quốc tế.",
+  workKicker: "STANDALONE PORTFOLIO // 2024 — 2026",
+  workHeading: "Selected Works",
+  workHint:
+    "Nhấn vào bất kỳ dự án nào để xem chi tiết đầy đủ, phát video trực tiếp và duyệt thư viện khung hình (stills).",
+  marqueeText:
+    "CR3W PRODUCTION ★ NGƯỜI MẸ CỦA CON NỢ ★ HOW AN APOCALYPSE ENDS ★ HERITAGE FASHION ICONS ★ WECHOICE AWARDS ★ HILTON SAIGON ★ ANH TRAI SAY HI ★ RAP VIỆT ★ HCMC ★",
+  aboutKicker: "DOSSIER // PROFILE",
+  aboutHeading: "About & Experience",
+  featuredHeading: "Featured Project",
+  tvHeading: "TV Show Credits",
+  btsPhotos: [
+    { src: "assets/projects/zoom-bts-1.jpg", caption: "Zoom Media TV Show — Behind the Scenes (Assistant Camera)" },
+    { src: "assets/projects/zoom-bts-2.png", caption: "Zoom Media TV Show — On-set Production" }
+  ],
+  footerText: "© 2026 Lê Thiện Trung — CR3W Production • Ho Chi Minh City, Vietnam"
 };
 
 function normalizeProfile(input) {
@@ -133,7 +169,8 @@ function normalizeProfile(input) {
     skills: Array.isArray(src.skills) ? src.skills : cloneData(DEFAULT_PROFILE.skills),
     experience: Array.isArray(src.experience) ? src.experience : cloneData(DEFAULT_PROFILE.experience),
     education: Array.isArray(src.education) ? src.education : cloneData(DEFAULT_PROFILE.education),
-    tvShows: Array.isArray(src.tvShows) ? src.tvShows : cloneData(DEFAULT_PROFILE.tvShows)
+    tvShows: Array.isArray(src.tvShows) ? src.tvShows : cloneData(DEFAULT_PROFILE.tvShows),
+    btsPhotos: Array.isArray(src.btsPhotos) ? src.btsPhotos : cloneData(DEFAULT_PROFILE.btsPhotos)
   };
 }
 
@@ -650,8 +687,51 @@ function applySectionLayout() {
   const sections = normalizeSections(state.sections);
   state.sections = sections;
 
+  // Remove stale custom sections no longer in state
+  const activeCustomIds = new Set(sections.filter(s => s.isCustom).map(s => s.id));
+  sectionsContainer.querySelectorAll("section[data-custom-section='true']").forEach(el => {
+    if (!activeCustomIds.has(el.id)) el.remove();
+  });
+
   sections.forEach(sec => {
-    const el = document.getElementById(sec.id);
+    let el = document.getElementById(sec.id);
+    if (sec.isCustom) {
+      if (!el) {
+        el = document.createElement("section");
+        el.id = sec.id;
+        el.className = "section container reveal visible";
+        el.dataset.customSection = "true";
+      }
+      el.innerHTML = `
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">${escapeHtml(sec.kicker || "CUSTOM SECTION")}</span>
+            <h2 class="sec-title">${formatAccentHeading(sec.heading || sec.label)}</h2>
+          </div>
+        </div>
+        <div class="custom-sec-card ${sec.image ? "has-image" : ""}">
+          <div>
+            <p class="custom-sec-body">${escapeHtml(sec.body || "")}</p>
+            ${
+              sec.ctaLabel && sec.ctaUrl
+                ? `<a href="${escapeHtml(sec.ctaUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${escapeHtml(sec.ctaLabel)} ↗</a>`
+                : ""
+            }
+          </div>
+          ${
+            sec.image
+              ? `<div class="custom-sec-media"><img src="${escapeHtml(sec.image)}" alt="${escapeHtml(sec.heading || "")}" loading="lazy" /></div>`
+              : ""
+          }
+        </div>
+      `;
+      const img = el.querySelector(".custom-sec-media img");
+      if (img) {
+        img.addEventListener("click", () =>
+          openLightbox([{ src: sec.image, caption: sec.heading || sec.label }], 0)
+        );
+      }
+    }
     if (!el) return;
     el.classList.toggle("section-hidden", sec.visible === false);
     sectionsContainer.appendChild(el);
@@ -690,11 +770,75 @@ const aboutPortraitImg = document.getElementById("aboutPortraitImg");
 const heroScreenWrap = document.getElementById("heroScreenWrap");
 const heroPortraitCaption = document.getElementById("heroPortraitCaption");
 
+function formatAccentHeading(text) {
+  const str = String(text || "").trim();
+  const parts = str.split(/\s+/);
+  if (parts.length <= 1) return escapeHtml(str);
+  const last = parts.pop();
+  return `${escapeHtml(parts.join(" "))} <em class="accent-italic">${escapeHtml(last)}</em>`;
+}
+
 function applyProfileVisuals() {
   const prof = normalizeProfile(state.profile);
   state.profile = prof;
 
   const fullName = `${prof.firstName || ""} ${prof.lastName || ""}`.trim() || "Lê Thiện Trung";
+
+  // Marquee
+  const marqueeTrack = document.getElementById("marqueeTrack");
+  if (marqueeTrack && prof.marqueeText) {
+    const safeMarquee = escapeHtml(prof.marqueeText);
+    marqueeTrack.innerHTML = `<span>${safeMarquee}</span><span>${safeMarquee}</span>`;
+  }
+
+  // Section headings & kickers
+  const featuredHeadingTitle = document.getElementById("featuredHeadingTitle");
+  const workKickerText = document.getElementById("workKickerText");
+  const workHeadingTitle = document.getElementById("workHeadingTitle");
+  const workHintText = document.getElementById("workHintText");
+  const tvHeadingTitle = document.getElementById("tvHeadingTitle");
+  const aboutKickerText = document.getElementById("aboutKickerText");
+  const aboutHeadingTitle = document.getElementById("aboutHeadingTitle");
+  const cr3wKickerText = document.getElementById("cr3wKickerText");
+  const cr3wHeadingTitle = document.getElementById("cr3wHeadingTitle");
+  const cr3wLogoImg = document.getElementById("cr3wLogoImg");
+  const cr3wBannerImg = document.getElementById("cr3wBannerImg");
+  const contactKickerText = document.getElementById("contactKickerText");
+  const footerCopyrightText = document.getElementById("footerCopyrightText");
+
+  if (featuredHeadingTitle) featuredHeadingTitle.innerHTML = formatAccentHeading(prof.featuredHeading || "Featured Project");
+  if (workKickerText) workKickerText.textContent = prof.workKicker || "";
+  if (workHeadingTitle) workHeadingTitle.innerHTML = formatAccentHeading(prof.workHeading || "Selected Works");
+  if (workHintText) workHintText.textContent = prof.workHint || "";
+  if (tvHeadingTitle) tvHeadingTitle.innerHTML = formatAccentHeading(prof.tvHeading || "TV Show Credits");
+  if (aboutKickerText) aboutKickerText.textContent = prof.aboutKicker || "";
+  if (aboutHeadingTitle) aboutHeadingTitle.innerHTML = formatAccentHeading(prof.aboutHeading || "About & Experience");
+  if (cr3wKickerText) cr3wKickerText.textContent = prof.cr3wKicker || "";
+  if (cr3wHeadingTitle) cr3wHeadingTitle.innerHTML = formatAccentHeading(prof.cr3wHeading || "CR3W Production");
+  if (cr3wLogoImg && prof.cr3wLogo) cr3wLogoImg.src = prof.cr3wLogo;
+  if (cr3wBannerImg && prof.cr3wBanner) cr3wBannerImg.src = prof.cr3wBanner;
+  if (contactKickerText) contactKickerText.textContent = prof.contactKicker || "";
+  if (footerCopyrightText) footerCopyrightText.textContent = prof.footerText || "";
+
+  // TV BTS Photos (dynamic + Lightbox)
+  const tvBtsGrid = document.getElementById("tvBtsGrid");
+  if (tvBtsGrid) {
+    const bts = prof.btsPhotos || [];
+    const btsWrap = tvBtsGrid.closest(".bts-strip");
+    if (btsWrap) btsWrap.style.display = bts.length > 0 ? "" : "none";
+    tvBtsGrid.innerHTML = bts
+      .map(
+        (photo, idx) => `
+          <figure class="bts-photo" data-bts-idx="${idx}">
+            <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.caption || "BTS Photo")}" loading="lazy" />
+          </figure>
+        `
+      )
+      .join("");
+    tvBtsGrid.querySelectorAll(".bts-photo").forEach((el, idx) => {
+      el.addEventListener("click", () => openLightbox(bts, idx));
+    });
+  }
 
   // Header
   if (headerAvatarImg) headerAvatarImg.src = prof.avatar;
@@ -1263,8 +1407,355 @@ function renderStudioList() {
 studioSearchInput.addEventListener("input", renderStudioList);
 studioCatFilter.addEventListener("change", renderStudioList);
 
-// Layout / Section Reorder UI (Drag & Drop + Up/Down + Show/Hide + Presets)
+// Layout / Section Reorder + Inline Content Editor UI
 let draggedSecIndex = null;
+let expandedSectionId = null;
+
+function buildInlineSectionEditor(sec, idx) {
+  const prof = normalizeProfile(state.profile);
+  const panel = document.createElement("div");
+  panel.className = "layout-inline-editor";
+
+  if (sec.isCustom) {
+    panel.innerHTML = `
+      <div class="form-grid-3">
+        <label class="form-field"><span>Tên trên thanh menu</span><input type="text" class="studio-input" data-f="navLabel" value="${escapeHtml(sec.navLabel)}" /></label>
+        <label class="form-field"><span>Dòng Kicker (nhãn nhỏ)</span><input type="text" class="studio-input" data-f="kicker" value="${escapeHtml(sec.kicker || "")}" /></label>
+        <label class="form-field"><span>Tiêu đề mục</span><input type="text" class="studio-input" data-f="heading" value="${escapeHtml(sec.heading || "")}" /></label>
+      </div>
+      <label class="form-field">
+        <span>Nội dung mục (hỗ trợ xuống dòng)</span>
+        <textarea class="studio-textarea" rows="4" data-f="body" placeholder="Viết nội dung của mục này (VD: Danh sách thiết bị, Dịch vụ, Báo chí, Giải thưởng...)">${escapeHtml(sec.body || "")}</textarea>
+      </label>
+      <div class="form-grid-2">
+        <label class="form-field"><span>Tên nút bấm (tuỳ chọn)</span><input type="text" class="studio-input" data-f="ctaLabel" value="${escapeHtml(sec.ctaLabel || "")}" placeholder="VD: Xem Showreel" /></label>
+        <label class="form-field"><span>Đường dẫn nút bấm (URL)</span><input type="url" class="studio-input" data-f="ctaUrl" value="${escapeHtml(sec.ctaUrl || "")}" placeholder="https://..." /></label>
+      </div>
+      <div class="form-field">
+        <span>Ảnh minh hoạ (tuỳ chọn)</span>
+        <div class="inline-add-row" style="margin-bottom:0;">
+          <input type="text" class="studio-input" data-f="image" value="${escapeHtml(sec.image || "")}" placeholder="assets/projects/... hoặc chọn file" />
+          <label class="upload-pill">⬆ Chọn ảnh<input type="file" accept="image/*" hidden data-upload="customImg" /></label>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-save-sec="custom">💾 Lưu mục này</button>
+        <button type="button" class="btn btn-danger-ghost" data-del-custom="true">✕ Xoá mục này</button>
+      </div>
+    `;
+
+    panel.querySelector('[data-upload="customImg"]').addEventListener("change", async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      showToast("Đang tải ảnh...");
+      const path = await handleImageFileUpload(file);
+      panel.querySelector('[data-f="image"]').value = path;
+      showToast("Đã tải ảnh xong — bấm Lưu mục này!");
+    });
+
+    panel.querySelector('[data-save-sec="custom"]').addEventListener("click", async () => {
+      const get = f => (panel.querySelector(`[data-f="${f}"]`)?.value || "").trim();
+      const heading = get("heading") || "Mục nội dung mới";
+      state.sections[idx] = {
+        ...state.sections[idx],
+        navLabel: get("navLabel") || heading,
+        label: heading,
+        kicker: get("kicker") || "CUSTOM SECTION",
+        heading,
+        body: get("body"),
+        ctaLabel: get("ctaLabel"),
+        ctaUrl: get("ctaUrl"),
+        image: get("image")
+      };
+      await persistAll(`Đã lưu nội dung mục "${heading}"`);
+    });
+
+    panel.querySelector('[data-del-custom="true"]').addEventListener("click", async () => {
+      if (!confirm(`Xoá mục "${sec.label}"?`)) return;
+      state.sections.splice(idx, 1);
+      expandedSectionId = null;
+      await persistAll(`Đã xoá mục "${sec.label}"`);
+    });
+    return panel;
+  }
+
+  if (sec.id === "featured") {
+    const opts = state.projects
+      .map(p => `<option value="${escapeHtml(p.id)}" ${p.id === state.featuredProjectId ? "selected" : ""}>${escapeHtml(p.title)} (${escapeHtml(p.year)})</option>`)
+      .join("");
+    panel.innerHTML = `
+      <div class="form-grid-2">
+        <label class="form-field"><span>Tên trên thanh menu</span><input type="text" class="studio-input" data-f="navLabel" value="${escapeHtml(sec.navLabel)}" /></label>
+        <label class="form-field"><span>Tiêu đề mục</span><input type="text" class="studio-input" data-f="featuredHeading" value="${escapeHtml(prof.featuredHeading)}" /></label>
+      </div>
+      <label class="form-field">
+        <span>Chọn dự án hiển thị nổi bật (Featured)</span>
+        <select class="studio-select" data-f="featuredProjectId">${opts}</select>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-save-sec="featured">💾 Lưu mục Featured</button>
+        <button type="button" class="btn btn-ghost" data-edit-featured="true">✎ Sửa chi tiết dự án đang ghim →</button>
+      </div>
+    `;
+    panel.querySelector('[data-save-sec="featured"]').addEventListener("click", async () => {
+      state.sections[idx].navLabel = panel.querySelector('[data-f="navLabel"]').value.trim() || "Featured";
+      state.featuredProjectId = panel.querySelector('[data-f="featuredProjectId"]').value;
+      state.profile = normalizeProfile({
+        ...state.profile,
+        featuredHeading: panel.querySelector('[data-f="featuredHeading"]').value.trim() || "Featured Project"
+      });
+      await persistAll("Đã lưu mục Featured Project!");
+    });
+    panel.querySelector('[data-edit-featured="true"]').addEventListener("click", () => {
+      const target = state.projects.find(p => p.id === state.featuredProjectId) || state.projects[0];
+      if (target) {
+        populateEditorForm(target);
+        switchStudioTab("form");
+      }
+    });
+    return panel;
+  }
+
+  if (sec.id === "work") {
+    panel.innerHTML = `
+      <div class="form-grid-3">
+        <label class="form-field"><span>Tên trên thanh menu</span><input type="text" class="studio-input" data-f="navLabel" value="${escapeHtml(sec.navLabel)}" /></label>
+        <label class="form-field"><span>Dòng Kicker</span><input type="text" class="studio-input" data-f="workKicker" value="${escapeHtml(prof.workKicker)}" /></label>
+        <label class="form-field"><span>Tiêu đề mục</span><input type="text" class="studio-input" data-f="workHeading" value="${escapeHtml(prof.workHeading)}" /></label>
+      </div>
+      <label class="form-field"><span>Dòng hướng dẫn dưới tiêu đề</span><input type="text" class="studio-input" data-f="workHint" value="${escapeHtml(prof.workHint)}" /></label>
+      <label class="form-field"><span>Dải chữ chạy ngang (Marquee)</span><input type="text" class="studio-input" data-f="marqueeText" value="${escapeHtml(prof.marqueeText)}" /></label>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-save-sec="work">💾 Lưu mục Selected Works</button>
+        <button type="button" class="btn btn-ghost" data-jump-projects="true">＋ Thêm / Sửa các dự án →</button>
+      </div>
+    `;
+    panel.querySelector('[data-save-sec="work"]').addEventListener("click", async () => {
+      state.sections[idx].navLabel = panel.querySelector('[data-f="navLabel"]').value.trim() || "Selected Works";
+      state.profile = normalizeProfile({
+        ...state.profile,
+        workKicker: panel.querySelector('[data-f="workKicker"]').value.trim(),
+        workHeading: panel.querySelector('[data-f="workHeading"]').value.trim() || "Selected Works",
+        workHint: panel.querySelector('[data-f="workHint"]').value.trim(),
+        marqueeText: panel.querySelector('[data-f="marqueeText"]').value.trim()
+      });
+      await persistAll("Đã lưu nội dung mục Selected Works!");
+    });
+    panel.querySelector('[data-jump-projects="true"]').addEventListener("click", () => switchStudioTab("list"));
+    return panel;
+  }
+
+  if (sec.id === "cr3w") {
+    panel.innerHTML = `
+      <div class="form-grid-3">
+        <label class="form-field"><span>Tên trên thanh menu</span><input type="text" class="studio-input" data-f="navLabel" value="${escapeHtml(sec.navLabel)}" /></label>
+        <label class="form-field"><span>Dòng Kicker</span><input type="text" class="studio-input" data-f="cr3wKicker" value="${escapeHtml(prof.cr3wKicker)}" /></label>
+        <label class="form-field"><span>Tiêu đề mục</span><input type="text" class="studio-input" data-f="cr3wHeading" value="${escapeHtml(prof.cr3wHeading)}" /></label>
+      </div>
+      <label class="form-field"><span>Câu giới thiệu chính CR3W</span><textarea class="studio-textarea" rows="2" data-f="cr3wBio">${escapeHtml(prof.cr3wBio)}</textarea></label>
+      <label class="form-field"><span>Mô tả chi tiết CR3W</span><textarea class="studio-textarea" rows="2" data-f="cr3wSub">${escapeHtml(prof.cr3wSub)}</textarea></label>
+      <div class="form-grid-2">
+        <div class="form-field">
+          <span>Ảnh Logo CR3W</span>
+          <div class="inline-add-row" style="margin-bottom:0;">
+            <input type="text" class="studio-input" data-f="cr3wLogo" value="${escapeHtml(prof.cr3wLogo)}" />
+            <label class="upload-pill">⬆ Đổi logo<input type="file" accept="image/*" hidden data-upload="cr3wLogo" /></label>
+          </div>
+        </div>
+        <div class="form-field">
+          <span>Ảnh Banner CR3W</span>
+          <div class="inline-add-row" style="margin-bottom:0;">
+            <input type="text" class="studio-input" data-f="cr3wBanner" value="${escapeHtml(prof.cr3wBanner)}" />
+            <label class="upload-pill">⬆ Đổi banner<input type="file" accept="image/*" hidden data-upload="cr3wBanner" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <label class="form-field"><span>Email CR3W</span><input type="email" class="studio-input" data-f="cr3wEmail" value="${escapeHtml(prof.cr3wEmail)}" /></label>
+        <label class="form-field"><span>Facebook CR3W</span><input type="url" class="studio-input" data-f="cr3wFacebook" value="${escapeHtml(prof.cr3wFacebook)}" /></label>
+      </div>
+      <div class="form-grid-2">
+        <label class="form-field"><span>Instagram CR3W</span><input type="url" class="studio-input" data-f="cr3wInstagram" value="${escapeHtml(prof.cr3wInstagram)}" /></label>
+        <label class="form-field"><span>Behance CR3W</span><input type="url" class="studio-input" data-f="cr3wBehance" value="${escapeHtml(prof.cr3wBehance)}" /></label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-save-sec="cr3w">💾 Lưu mục CR3W Production</button>
+      </div>
+    `;
+    ["cr3wLogo", "cr3wBanner"].forEach(field => {
+      panel.querySelector(`[data-upload="${field}"]`).addEventListener("change", async e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        showToast("Đang tải ảnh...");
+        const path = await handleImageFileUpload(file);
+        panel.querySelector(`[data-f="${field}"]`).value = path;
+        showToast("Đã tải ảnh xong — bấm Lưu mục CR3W!");
+      });
+    });
+    panel.querySelector('[data-save-sec="cr3w"]').addEventListener("click", async () => {
+      const get = f => (panel.querySelector(`[data-f="${f}"]`)?.value || "").trim();
+      state.sections[idx].navLabel = get("navLabel") || "CR3W";
+      state.profile = normalizeProfile({
+        ...state.profile,
+        cr3wKicker: get("cr3wKicker"),
+        cr3wHeading: get("cr3wHeading") || "CR3W Production",
+        cr3wBio: get("cr3wBio"),
+        cr3wSub: get("cr3wSub"),
+        cr3wLogo: get("cr3wLogo") || "assets/cr3w-logo.jpg",
+        cr3wBanner: get("cr3wBanner") || "assets/cr3w-banner.png",
+        cr3wEmail: get("cr3wEmail"),
+        cr3wFacebook: get("cr3wFacebook"),
+        cr3wInstagram: get("cr3wInstagram"),
+        cr3wBehance: get("cr3wBehance")
+      });
+      await persistAll("Đã lưu nội dung mục CR3W Production!");
+    });
+    return panel;
+  }
+
+  if (sec.id === "credits") {
+    let localBts = cloneData(prof.btsPhotos || []);
+    panel.innerHTML = `
+      <div class="form-grid-2">
+        <label class="form-field"><span>Tên trên thanh menu</span><input type="text" class="studio-input" data-f="navLabel" value="${escapeHtml(sec.navLabel)}" /></label>
+        <label class="form-field"><span>Tiêu đề mục</span><input type="text" class="studio-input" data-f="tvHeading" value="${escapeHtml(prof.tvHeading)}" /></label>
+      </div>
+      <div class="form-grid-3">
+        <label class="form-field"><span>Đơn vị sản xuất</span><input type="text" class="studio-input" data-f="tvCompany" value="${escapeHtml(prof.tvCompany)}" /></label>
+        <label class="form-field"><span>Giai đoạn</span><input type="text" class="studio-input" data-f="tvPeriod" value="${escapeHtml(prof.tvPeriod)}" /></label>
+        <label class="form-field"><span>Vị trí chung</span><input type="text" class="studio-input" data-f="tvRole" value="${escapeHtml(prof.tvRole)}" /></label>
+      </div>
+      <div class="form-section-box" style="padding:12px;">
+        <div class="form-box-head">
+          <span>Ảnh hậu trường TV Show (BTS)</span>
+          <label class="upload-pill">⬆ Thêm ảnh BTS<input type="file" accept="image/*" multiple hidden data-upload="btsFiles" /></label>
+        </div>
+        <div class="editor-stills-list" data-bts-list="true"></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-save-sec="credits">💾 Lưu mục TV Show Credits</button>
+        <button type="button" class="btn btn-ghost" data-open-tv-list="true">✎ Thêm / Sửa danh sách TV Shows →</button>
+      </div>
+    `;
+    const btsListEl = panel.querySelector('[data-bts-list="true"]');
+    const renderBtsEditor = () => {
+      btsListEl.innerHTML = "";
+      localBts.forEach((b, bIdx) => {
+        const d = document.createElement("div");
+        d.className = "editor-still-item";
+        d.innerHTML = `
+          <img src="${escapeHtml(b.src)}" alt="" />
+          <div class="editor-still-foot">
+            <input type="text" value="${escapeHtml(b.caption || "")}" placeholder="Chú thích..." />
+            <button type="button" class="mini-btn danger">✕</button>
+          </div>
+        `;
+        d.querySelector("input").addEventListener("input", e => (localBts[bIdx].caption = e.target.value));
+        d.querySelector("button").addEventListener("click", () => {
+          localBts.splice(bIdx, 1);
+          renderBtsEditor();
+        });
+        btsListEl.appendChild(d);
+      });
+    };
+    renderBtsEditor();
+
+    panel.querySelector('[data-upload="btsFiles"]').addEventListener("change", async e => {
+      const files = Array.from(e.target.files || []);
+      for (const file of files) {
+        const path = await handleImageFileUpload(file);
+        localBts.push({ src: path, caption: "TV Show — Behind the Scenes" });
+      }
+      renderBtsEditor();
+      showToast(`Đã thêm ${files.length} ảnh BTS — bấm Lưu mục TV Show Credits!`);
+    });
+
+    panel.querySelector('[data-save-sec="credits"]').addEventListener("click", async () => {
+      const get = f => (panel.querySelector(`[data-f="${f}"]`)?.value || "").trim();
+      state.sections[idx].navLabel = get("navLabel") || "TV Credits";
+      state.profile = normalizeProfile({
+        ...state.profile,
+        tvHeading: get("tvHeading") || "TV Show Credits",
+        tvCompany: get("tvCompany"),
+        tvPeriod: get("tvPeriod"),
+        tvRole: get("tvRole"),
+        btsPhotos: localBts
+      });
+      await persistAll("Đã lưu nội dung mục TV Show Credits!");
+    });
+    panel.querySelector('[data-open-tv-list="true"]').addEventListener("click", () => switchStudioTab("profile"));
+    return panel;
+  }
+
+  if (sec.id === "about") {
+    panel.innerHTML = `
+      <div class="form-grid-3">
+        <label class="form-field"><span>Tên trên thanh menu</span><input type="text" class="studio-input" data-f="navLabel" value="${escapeHtml(sec.navLabel)}" /></label>
+        <label class="form-field"><span>Dòng Kicker</span><input type="text" class="studio-input" data-f="aboutKicker" value="${escapeHtml(prof.aboutKicker)}" /></label>
+        <label class="form-field"><span>Tiêu đề mục</span><input type="text" class="studio-input" data-f="aboutHeading" value="${escapeHtml(prof.aboutHeading)}" /></label>
+      </div>
+      <label class="form-field"><span>Câu trích dẫn (Quote)</span><textarea class="studio-textarea" rows="2" data-f="quote">${escapeHtml(prof.quote)}</textarea></label>
+      <label class="form-field"><span>Kỹ năng (ngăn cách dấu phẩy)</span><input type="text" class="studio-input" data-f="skills" value="${escapeHtml((prof.skills || []).join(", "))}" /></label>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-save-sec="about">💾 Lưu mục Profile</button>
+        <button type="button" class="btn btn-ghost" data-open-full-profile="true">✎ Sửa Kinh nghiệm &amp; Học vấn đầy đủ →</button>
+      </div>
+    `;
+    panel.querySelector('[data-save-sec="about"]').addEventListener("click", async () => {
+      const get = f => (panel.querySelector(`[data-f="${f}"]`)?.value || "").trim();
+      state.sections[idx].navLabel = get("navLabel") || "Profile";
+      state.profile = normalizeProfile({
+        ...state.profile,
+        aboutKicker: get("aboutKicker"),
+        aboutHeading: get("aboutHeading") || "About & Experience",
+        quote: get("quote"),
+        skills: get("skills").split(",").map(s => s.trim()).filter(Boolean)
+      });
+      await persistAll("Đã lưu nội dung mục Profile!");
+    });
+    panel.querySelector('[data-open-full-profile="true"]').addEventListener("click", () => switchStudioTab("profile"));
+    return panel;
+  }
+
+  // Contact section
+  panel.innerHTML = `
+    <div class="form-grid-2">
+      <label class="form-field"><span>Tên trên thanh menu</span><input type="text" class="studio-input" data-f="navLabel" value="${escapeHtml(sec.navLabel)}" /></label>
+      <label class="form-field"><span>Dòng Kicker</span><input type="text" class="studio-input" data-f="contactKicker" value="${escapeHtml(prof.contactKicker)}" /></label>
+    </div>
+    <div class="form-grid-2">
+      <label class="form-field"><span>Tiêu đề mục Contact</span><input type="text" class="studio-input" data-f="contactHeading" value="${escapeHtml(prof.contactHeading)}" /></label>
+      <label class="form-field"><span>Dòng bản quyền chân trang (Footer)</span><input type="text" class="studio-input" data-f="footerText" value="${escapeHtml(prof.footerText)}" /></label>
+    </div>
+    <label class="form-field"><span>Mô tả ngắn Contact</span><textarea class="studio-textarea" rows="2" data-f="contactSub">${escapeHtml(prof.contactSub)}</textarea></label>
+    <div class="form-grid-3">
+      <label class="form-field"><span>Email cá nhân</span><input type="email" class="studio-input" data-f="email" value="${escapeHtml(prof.email)}" /></label>
+      <label class="form-field"><span>Số điện thoại</span><input type="text" class="studio-input" data-f="phone" value="${escapeHtml(prof.phoneDisplay || prof.phone)}" /></label>
+      <label class="form-field"><span>Facebook cá nhân</span><input type="url" class="studio-input" data-f="facebook" value="${escapeHtml(prof.facebook)}" /></label>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" data-save-sec="contact">💾 Lưu mục Contact &amp; Footer</button>
+    </div>
+  `;
+  panel.querySelector('[data-save-sec="contact"]').addEventListener("click", async () => {
+    const get = f => (panel.querySelector(`[data-f="${f}"]`)?.value || "").trim();
+    const phoneRaw = get("phone");
+    state.sections[idx].navLabel = get("navLabel") || "Contact";
+    state.profile = normalizeProfile({
+      ...state.profile,
+      contactKicker: get("contactKicker"),
+      contactHeading: get("contactHeading"),
+      contactSub: get("contactSub"),
+      footerText: get("footerText"),
+      email: get("email"),
+      phone: phoneRaw.replace(/\s+/g, ""),
+      phoneDisplay: phoneRaw,
+      facebook: get("facebook")
+    });
+    await persistAll("Đã lưu nội dung mục Contact & Footer!");
+  });
+  return panel;
+}
 
 function renderStudioLayoutList() {
   if (!studioLayoutList) return;
@@ -1273,19 +1764,26 @@ function renderStudioLayoutList() {
   studioLayoutList.innerHTML = "";
 
   sections.forEach((sec, idx) => {
+    const wrap = document.createElement("div");
+    wrap.className = "layout-row-wrap";
+
+    const isEditing = expandedSectionId === sec.id;
     const row = document.createElement("div");
-    row.className = `layout-row ${sec.visible === false ? "is-hidden-sec" : ""}`;
-    row.draggable = true;
+    row.className = `layout-row ${sec.visible === false ? "is-hidden-sec" : ""} ${isEditing ? "is-editing" : ""}`;
+    row.draggable = !isEditing;
     row.dataset.secIdx = String(idx);
 
     row.innerHTML = `
       <div class="drag-handle" title="Kéo thả để sắp xếp">⋮⋮</div>
       <div class="layout-order-num">${String(idx + 1).padStart(2, "0")}</div>
       <div class="layout-row-info">
-        <strong>${escapeHtml(sec.label)}</strong>
-        <span>#${escapeHtml(sec.id)} · ${sec.visible === false ? "Đang ẩn khỏi trang" : "Đang hiển thị trên trang"}</span>
+        <strong>${escapeHtml(sec.label)} ${sec.isCustom ? '<span class="featured-star-badge" style="margin-left:6px;">CUSTOM</span>' : ""}</strong>
+        <span>#${escapeHtml(sec.id)} · Menu: "${escapeHtml(sec.navLabel)}" · ${sec.visible === false ? "Đang ẩn" : "Đang hiển thị"}</span>
       </div>
       <div class="layout-row-actions">
+        <button type="button" class="mini-btn ${isEditing ? "is-pinned" : ""}" data-sec-act="edit">
+          ${isEditing ? "▲ Đóng" : "✎ Sửa nội dung"}
+        </button>
         <button type="button" class="mini-btn" data-sec-act="up" title="Đưa mục lên" ${idx === 0 ? "disabled" : ""}>↑</button>
         <button type="button" class="mini-btn" data-sec-act="down" title="Đưa mục xuống" ${idx === sections.length - 1 ? "disabled" : ""}>↓</button>
         <button type="button" class="mini-btn ${sec.visible === false ? "vis-off" : "is-pinned"}" data-sec-act="toggle">
@@ -1325,6 +1823,11 @@ function renderStudioLayoutList() {
       persistAll(`Đã chuyển "${moved.navLabel}" sang vị trí #${idx + 1}`);
     });
 
+    row.querySelector('[data-sec-act="edit"]').addEventListener("click", () => {
+      expandedSectionId = isEditing ? null : sec.id;
+      renderStudioLayoutList();
+    });
+
     row.querySelector('[data-sec-act="up"]').addEventListener("click", () => {
       if (idx > 0) {
         const tmp = state.sections[idx - 1];
@@ -1352,7 +1855,34 @@ function renderStudioLayoutList() {
       );
     });
 
-    studioLayoutList.appendChild(row);
+    wrap.appendChild(row);
+    if (isEditing) {
+      wrap.appendChild(buildInlineSectionEditor(sec, idx));
+    }
+    studioLayoutList.appendChild(wrap);
+  });
+}
+
+const addCustomSectionBtn = document.getElementById("addCustomSectionBtn");
+if (addCustomSectionBtn) {
+  addCustomSectionBtn.addEventListener("click", async () => {
+    const id = `custom-${Date.now().toString(36)}`;
+    const newSec = {
+      id,
+      isCustom: true,
+      label: "Mục mới (Custom)",
+      navLabel: "Mục mới",
+      kicker: "NEW SECTION // 2026",
+      heading: "Mục nội dung mới",
+      body: "Nhập nội dung giới thiệu, thiết bị quay, dịch vụ hoặc giải thưởng của bạn tại đây...",
+      image: "",
+      ctaLabel: "",
+      ctaUrl: "",
+      visible: true
+    };
+    state.sections.push(newSec);
+    expandedSectionId = id;
+    await persistAll("Đã thêm mục mới — hãy nhập nội dung và bấm Lưu!");
   });
 }
 
@@ -1366,8 +1896,10 @@ document.querySelectorAll("[data-layout-preset]").forEach(btn => {
   btn.addEventListener("click", () => {
     const order = LAYOUT_PRESETS[btn.dataset.layoutPreset];
     if (!order) return;
-    const map = new Map(normalizeSections(state.sections).map(s => [s.id, s]));
-    state.sections = order.map(id => ({ ...map.get(id), visible: true }));
+    const all = normalizeSections(state.sections);
+    const map = new Map(all.map(s => [s.id, s]));
+    const customs = all.filter(s => s.isCustom);
+    state.sections = [...order.map(id => ({ ...map.get(id), visible: true })), ...customs];
     persistAll("Đã áp dụng bố cục mới cho trang!");
   });
 });

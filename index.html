@@ -141,7 +141,7 @@
 
     <!-- Infinite Film Strip Marquee -->
     <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
+      <div class="marquee-track" id="marqueeTrack">
         <span>CR3W PRODUCTION ★ NGƯỜI MẸ CỦA CON NỢ ★ HOW AN APOCALYPSE ENDS ★ HERITAGE FASHION ICONS ★ WECHOICE AWARDS ★ HILTON SAIGON ★ ANH TRAI SAY HI ★ RAP VIỆT ★ HCMC ★</span>
         <span>CR3W PRODUCTION ★ NGƯỜI MẸ CỦA CON NỢ ★ HOW AN APOCALYPSE ENDS ★ HERITAGE FASHION ICONS ★ WECHOICE AWARDS ★ HILTON SAIGON ★ ANH TRAI SAY HI ★ RAP VIỆT ★ HCMC ★</span>
       </div>
@@ -154,7 +154,7 @@
       <div class="sec-head">
         <div>
           <span class="sec-kicker" id="featuredKicker">SPOTLIGHT // 2026</span>
-          <h2 class="sec-title">Featured <em class="accent-italic">Project</em></h2>
+          <h2 class="sec-title" id="featuredHeadingTitle">Featured <em class="accent-italic">Project</em></h2>
         </div>
         <span class="sec-meta-tag" id="featuredMetaTag">DIRECTED &amp; EDITED BY LÊ THIỆN TRUNG</span>
       </div>
@@ -166,8 +166,8 @@
     <section id="work" class="section container reveal">
       <div class="sec-head">
         <div>
-          <span class="sec-kicker">STANDALONE PORTFOLIO // 2024 — 2026</span>
-          <h2 class="sec-title">Selected <em class="accent-italic">Works</em></h2>
+          <span class="sec-kicker" id="workKickerText">STANDALONE PORTFOLIO // 2024 — 2026</span>
+          <h2 class="sec-title" id="workHeadingTitle">Selected <em class="accent-italic">Works</em></h2>
         </div>
 
         <div class="filters" role="tablist" aria-label="Lọc dự án theo vai trò">
@@ -189,7 +189,7 @@
         </div>
       </div>
 
-      <p class="section-hint">Nhấn vào bất kỳ dự án nào để xem chi tiết đầy đủ, phát video trực tiếp và duyệt thư viện khung hình (stills).</p>
+      <p class="section-hint" id="workHintText">Nhấn vào bất kỳ dự án nào để xem chi tiết đầy đủ, phát video trực tiếp và duyệt thư viện khung hình (stills).</p>
 
       <div class="projects-grid" id="projectsGrid"></div>
     </section>
@@ -199,7 +199,7 @@
       <div class="sec-head">
         <div>
           <span class="sec-kicker" id="tvKicker">BROADCAST // ZOOM MEDIA (2023 — 2025)</span>
-          <h2 class="sec-title">TV Show <em class="accent-italic">Credits</em></h2>
+          <h2 class="sec-title" id="tvHeadingTitle">TV Show <em class="accent-italic">Credits</em></h2>
         </div>
         <span class="sec-meta-tag" id="tvRoleTag">POSITION: ASSISTANT CAMERA</span>
       </div>
@@ -217,7 +217,7 @@
             <span class="block-label" style="margin-bottom:0;">ON-SET BEHIND THE SCENES // ZOOM MEDIA</span>
             <span class="bts-hint">Nhấn ảnh để phóng to</span>
           </div>
-          <div class="bts-grid">
+          <div class="bts-grid" id="tvBtsGrid">
             <figure class="bts-photo" data-lightbox-src="assets/projects/zoom-bts-1.jpg" data-lightbox-caption="Zoom Media TV Show — Behind the Scenes (Assistant Camera)">
               <img src="assets/projects/zoom-bts-1.jpg" alt="Hậu trường quay TV Show Zoom Media 1" loading="lazy" />
             </figure>
@@ -233,8 +233,8 @@
     <section id="about" class="section container reveal">
       <div class="sec-head">
         <div>
-          <span class="sec-kicker">DOSSIER // PROFILE</span>
-          <h2 class="sec-title">About &amp; <em class="accent-italic">Experience</em></h2>
+          <span class="sec-kicker" id="aboutKickerText">DOSSIER // PROFILE</span>
+          <h2 class="sec-title" id="aboutHeadingTitle">About &amp; <em class="accent-italic">Experience</em></h2>
         </div>
         <span class="sec-meta-tag" id="aboutLocationTag">HO CHI MINH CITY, VIETNAM</span>
       </div>
@@ -301,10 +301,10 @@
       <div class="cr3w-showcase">
         <div class="cr3w-left">
           <div class="cr3w-identity">
-            <img src="assets/cr3w-logo.jpg" alt="CR3W Production Emblem" class="cr3w-avatar" />
+            <img src="assets/cr3w-logo.jpg" alt="CR3W Production Emblem" class="cr3w-avatar" id="cr3wLogoImg" />
             <div>
-              <span class="sec-kicker">COLLECTIVE // SINCE 2022</span>
-              <h2 class="cr3w-title">CR3W <em class="accent-italic">Production</em></h2>
+              <span class="sec-kicker" id="cr3wKickerText">COLLECTIVE // SINCE 2022</span>
+              <h2 class="cr3w-title" id="cr3wHeadingTitle">CR3W <em class="accent-italic">Production</em></h2>
             </div>
           </div>
 
@@ -356,7 +356,7 @@
 
         <div class="cr3w-right">
           <div class="cr3w-banner-frame">
-            <img src="assets/cr3w-banner.png" alt="CR3W Production Banner" loading="lazy" />
+            <img src="assets/cr3w-banner.png" alt="CR3W Production Banner" id="cr3wBannerImg" loading="lazy" />
           </div>
           <div class="cr3w-meta-bar">
             <span>HO CHI MINH CITY, VN</span>
@@ -369,7 +369,7 @@
     <!-- Contact Section -->
     <section id="contact" class="section container reveal">
       <div class="contact-box">
-        <span class="sec-kicker">BOOKING &amp; COLLABORATION // OPEN FOR PROJECTS</span>
+        <span class="sec-kicker" id="contactKickerText">BOOKING &amp; COLLABORATION // OPEN FOR PROJECTS</span>
         <h2 class="contact-heading" id="contactHeadingText">
           Cùng tạo nên <em class="accent-italic">khung hình tiếp theo.</em>
         </h2>
@@ -416,7 +416,7 @@
   </main>
 
   <footer class="container site-footer">
-    <span>© 2026 Lê Thiện Trung — CR3W Production • Ho Chi Minh City, Vietnam</span>
+    <span id="footerCopyrightText">© 2026 Lê Thiện Trung — CR3W Production • Ho Chi Minh City, Vietnam</span>
     <div class="footer-links">
       <a href="mailto:lthientrung@gmail.com">Email</a>
       <span>·</span>
@@ -923,15 +923,16 @@
 
           <div class="layout-intro">
             <div>
-              <span class="block-label" style="margin-bottom:6px;">SẮP XẾP THỨ TỰ CÁC MỤC TRÊN TRANG</span>
+              <span class="block-label" style="margin-bottom:6px;">SẮP XẾP &amp; CHỈNH SỬA NỘI DUNG TỪNG MỤC TRÊN TRANG</span>
               <p class="field-tip">
-                Kéo thả biểu tượng <code>⋮⋮</code> hoặc bấm nút <strong>↑ / ↓</strong> để đổi vị trí các mục (Projects, Profile, TV Credits, CR3W...). Thanh điều hướng phía trên cũng sẽ tự động cập nhật theo đúng thứ tự mới!
+                Kéo thả <code>⋮⋮</code> hoặc bấm <strong>↑ / ↓</strong> để đổi vị trí, bấm <strong>✎ Sửa nội dung</strong> ngay trên từng mục để chỉnh tiêu đề, chữ, ảnh, danh sách bên trong — hoặc tạo thêm mục mới tuỳ ý!
               </p>
             </div>
             <div class="layout-presets">
               <button type="button" class="mini-btn" data-layout-preset="cinema">🎬 Mặc định</button>
               <button type="button" class="mini-btn" data-layout-preset="profile">👤 Profile trước</button>
               <button type="button" class="mini-btn" data-layout-preset="projects">🎞 Dự án trước</button>
+              <button type="button" class="btn btn-primary" id="addCustomSectionBtn" style="padding:6px 12px;font-size:0.72rem;">＋ Thêm mục mới</button>
             </div>
           </div>
 

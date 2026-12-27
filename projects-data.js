@@ -86,6 +86,10 @@ window.PORTFOLIO_CONFIG = {
     ],
     "cr3wBio": "Phi hành đoàn quay dựng nhận sản xuất các thể loại sản phẩm truyền thông nghe nhìn với tất cả các giai đoạn.",
     "cr3wSub": "Từ phim ngắn độc lập chinh chiến các liên hoan phim châu Á đến TVC, MV và dự án sáng tạo — CR3W vận hành trọn gói tiền kỳ, sản xuất và hậu kỳ tại TP. Hồ Chí Minh.",
+    "cr3wLogo": "assets/cr3w-logo.jpg",
+    "cr3wBanner": "assets/cr3w-banner.png",
+    "cr3wKicker": "COLLECTIVE // SINCE 2022",
+    "cr3wHeading": "CR3W Production",
     "cr3wEmail": "crewproduction.since2022@gmail.com",
     "cr3wFacebook": "https://www.facebook.com/crewproduction.2022",
     "cr3wInstagram": "https://www.instagram.com/cr3wproduction/",
@@ -94,8 +98,28 @@ window.PORTFOLIO_CONFIG = {
     "phone": "0346511650",
     "phoneDisplay": "0346 511 650",
     "facebook": "https://www.facebook.com/le.thien.trung.19826",
+    "contactKicker": "BOOKING & COLLABORATION // OPEN FOR PROJECTS",
     "contactHeading": "Cùng tạo nên khung hình tiếp theo.",
-    "contactSub": "Nhận hợp tác dự án Đạo diễn, Dựng phim (Editor), Quay phim (DOP / Camera Op) và Ánh sáng (Gaffer / AC) tại TP. Hồ Chí Minh và các dự án quốc tế."
+    "contactSub": "Nhận hợp tác dự án Đạo diễn, Dựng phim (Editor), Quay phim (DOP / Camera Op) và Ánh sáng (Gaffer / AC) tại TP. Hồ Chí Minh và các dự án quốc tế.",
+    "workKicker": "STANDALONE PORTFOLIO // 2024 — 2026",
+    "workHeading": "Selected Works",
+    "workHint": "Nhấn vào bất kỳ dự án nào để xem chi tiết đầy đủ, phát video trực tiếp và duyệt thư viện khung hình (stills).",
+    "marqueeText": "CR3W PRODUCTION ★ NGƯỜI MẸ CỦA CON NỢ ★ HOW AN APOCALYPSE ENDS ★ HERITAGE FASHION ICONS ★ WECHOICE AWARDS ★ HILTON SAIGON ★ ANH TRAI SAY HI ★ RAP VIỆT ★ HCMC ★",
+    "aboutKicker": "DOSSIER // PROFILE",
+    "aboutHeading": "About & Experience",
+    "featuredHeading": "Featured Project",
+    "tvHeading": "TV Show Credits",
+    "btsPhotos": [
+      {
+        "src": "assets/projects/zoom-bts-1.jpg",
+        "caption": "Zoom Media TV Show — Behind the Scenes (Assistant Camera)"
+      },
+      {
+        "src": "assets/projects/zoom-bts-2.png",
+        "caption": "Zoom Media TV Show — On-set Production"
+      }
+    ],
+    "footerText": "© 2026 Lê Thiện Trung — CR3W Production • Ho Chi Minh City, Vietnam"
   },
   "sections": [
     {
