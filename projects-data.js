@@ -4,7 +4,98 @@ window.PORTFOLIO_CONFIG = {
   "profile": {
     "avatar": "assets/portrait.png",
     "heroMode": "portrait",
-    "caption": "LÊ THIỆN TRUNG • HCMC"
+    "caption": "LÊ THIỆN TRUNG • HCMC",
+    "roleBadge": "DIRECTOR / DOP",
+    "firstName": "Lê Thiện",
+    "lastName": "Trung",
+    "eyebrow": "DIRECTOR • EDITOR • DOP • GAFFER // HCMC",
+    "heroDesc": "Hands-on production crew thuộc CR3W Production. Kinh nghiệm thực chiến từ tiền kỳ đến hậu kỳ: dựng phim (Editor), quay phim (DOP / Camera Operator), ánh sáng (Gaffer / AC) và đạo diễn phim ngắn.",
+    "statAwards": "10+",
+    "statAwardsLabel": "LHP & Giải thưởng",
+    "location": "Ho Chi Minh City, Vietnam",
+    "quote": "Skilled in camera & lighting setup, equipment handling, footage management, on-set workflows, and post-production.",
+    "skills": [
+      "Film Directing",
+      "Video Editing",
+      "Cinematography (DOP)",
+      "Camera Operation",
+      "Lighting & Gaffer",
+      "Assistant Camera",
+      "Equipment Handling",
+      "Footage Management",
+      "On-set Workflows",
+      "Post-Production"
+    ],
+    "experience": [
+      {
+        "period": "2024 — NOW",
+        "title": "Freelance Editor & Camera Operator",
+        "desc": "Ho Chi Minh City, Vietnam · Phim ngắn, TVC thương mại, MV & nội dung mạng xã hội."
+      },
+      {
+        "period": "2025 — 2026",
+        "title": "Video Editor — MOCO & Tatler",
+        "desc": "Ho Chi Minh City, Vietnam · Dựng hậu kỳ các chiến dịch thời trang & thương hiệu (Grand Hour, Heritage Fashion Icons...)."
+      },
+      {
+        "period": "2023 — 2025",
+        "title": "Freelance Camera Assistant — Zoom Media",
+        "desc": "Ho Chi Minh City, Vietnam · Hỗ trợ máy quay trên trường quay các đại show truyền hình hàng đầu."
+      }
+    ],
+    "education": [
+      {
+        "period": "2021 — 2026",
+        "title": "Media Production & Management",
+        "desc": "Đại học Hoa Sen (Hoa Sen University) — TP. Hồ Chí Minh, Việt Nam"
+      },
+      {
+        "period": "2019 — 2020",
+        "title": "Graphic Design",
+        "desc": "George Brown College — Toronto, Canada"
+      }
+    ],
+    "tvCompany": "ZOOM MEDIA — HO CHI MINH CITY",
+    "tvPeriod": "2023 — 2025",
+    "tvRole": "ASSISTANT CAMERA",
+    "tvShows": [
+      {
+        "title": "Anh Trai Say Hi",
+        "meta": "Mùa 1 · Assistant Camera"
+      },
+      {
+        "title": "Anh Trai Vượt Ngàn Chông Gai",
+        "meta": "Mùa 1 · Assistant Camera"
+      },
+      {
+        "title": "Rap Việt",
+        "meta": "Mùa 3 · Assistant Camera"
+      },
+      {
+        "title": "Em Xinh Say Hi",
+        "meta": "TV Show · Assistant Camera"
+      },
+      {
+        "title": "Chiến Sĩ Quả Cảm",
+        "meta": "TV Show · Assistant Camera"
+      },
+      {
+        "title": "Gia Đình Haha",
+        "meta": "TV Show · Assistant Camera"
+      }
+    ],
+    "cr3wBio": "Phi hành đoàn quay dựng nhận sản xuất các thể loại sản phẩm truyền thông nghe nhìn với tất cả các giai đoạn.",
+    "cr3wSub": "Từ phim ngắn độc lập chinh chiến các liên hoan phim châu Á đến TVC, MV và dự án sáng tạo — CR3W vận hành trọn gói tiền kỳ, sản xuất và hậu kỳ tại TP. Hồ Chí Minh.",
+    "cr3wEmail": "crewproduction.since2022@gmail.com",
+    "cr3wFacebook": "https://www.facebook.com/crewproduction.2022",
+    "cr3wInstagram": "https://www.instagram.com/cr3wproduction/",
+    "cr3wBehance": "https://www.behance.net/crewproduction",
+    "email": "lthientrung@gmail.com",
+    "phone": "0346511650",
+    "phoneDisplay": "0346 511 650",
+    "facebook": "https://www.facebook.com/le.thien.trung.19826",
+    "contactHeading": "Cùng tạo nên khung hình tiếp theo.",
+    "contactSub": "Nhận hợp tác dự án Đạo diễn, Dựng phim (Editor), Quay phim (DOP / Camera Op) và Ánh sáng (Gaffer / AC) tại TP. Hồ Chí Minh và các dự án quốc tế."
   },
   "sections": [
     {

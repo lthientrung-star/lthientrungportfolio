@@ -2429,6 +2429,59 @@ h1.monumental {
   border-style: dashed;
 }
 
+.ps-extra-box {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: rgba(41, 158, 147, 0.08);
+  border: 1px solid var(--border-line);
+  border-radius: 12px;
+}
+
+.ps-extra-box p {
+  font-size: 0.84rem;
+  color: var(--text-main);
+  white-space: pre-line;
+  margin-bottom: 0;
+  line-height: 1.7;
+}
+
+.dynamic-entries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dyn-entry-card {
+  background: #0a0e0f;
+  border: 1px solid var(--border-line);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dyn-entry-top {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.dyn-tv-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  .dyn-entry-top,
+  .dyn-tv-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Fullscreen Lightbox */
 .lightbox-bg {
   position: fixed;

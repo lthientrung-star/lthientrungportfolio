@@ -42,14 +42,98 @@ function normalizeSections(input) {
 const DEFAULT_PROFILE = {
   avatar: "assets/portrait.png",
   heroMode: "portrait",
-  caption: "LÊ THIỆN TRUNG • HCMC"
+  caption: "LÊ THIỆN TRUNG • HCMC",
+  roleBadge: "DIRECTOR / DOP",
+  firstName: "Lê Thiện",
+  lastName: "Trung",
+  eyebrow: "DIRECTOR • EDITOR • DOP • GAFFER // HCMC",
+  heroDesc:
+    "Hands-on production crew thuộc CR3W Production. Kinh nghiệm thực chiến từ tiền kỳ đến hậu kỳ: dựng phim (Editor), quay phim (DOP / Camera Operator), ánh sáng (Gaffer / AC) và đạo diễn phim ngắn.",
+  statAwards: "10+",
+  statAwardsLabel: "LHP & Giải thưởng",
+  location: "Ho Chi Minh City, Vietnam",
+  quote:
+    "Skilled in camera & lighting setup, equipment handling, footage management, on-set workflows, and post-production.",
+  skills: [
+    "Film Directing",
+    "Video Editing",
+    "Cinematography (DOP)",
+    "Camera Operation",
+    "Lighting & Gaffer",
+    "Assistant Camera",
+    "Equipment Handling",
+    "Footage Management",
+    "On-set Workflows",
+    "Post-Production"
+  ],
+  experience: [
+    {
+      period: "2024 — NOW",
+      title: "Freelance Editor & Camera Operator",
+      desc: "Ho Chi Minh City, Vietnam · Phim ngắn, TVC thương mại, MV & nội dung mạng xã hội."
+    },
+    {
+      period: "2025 — 2026",
+      title: "Video Editor — MOCO & Tatler",
+      desc: "Ho Chi Minh City, Vietnam · Dựng hậu kỳ các chiến dịch thời trang & thương hiệu (Grand Hour, Heritage Fashion Icons...)."
+    },
+    {
+      period: "2023 — 2025",
+      title: "Freelance Camera Assistant — Zoom Media",
+      desc: "Ho Chi Minh City, Vietnam · Hỗ trợ máy quay trên trường quay các đại show truyền hình hàng đầu."
+    }
+  ],
+  education: [
+    {
+      period: "2021 — 2026",
+      title: "Media Production & Management",
+      desc: "Đại học Hoa Sen (Hoa Sen University) — TP. Hồ Chí Minh, Việt Nam"
+    },
+    {
+      period: "2019 — 2020",
+      title: "Graphic Design",
+      desc: "George Brown College — Toronto, Canada"
+    }
+  ],
+  tvCompany: "ZOOM MEDIA — HO CHI MINH CITY",
+  tvPeriod: "2023 — 2025",
+  tvRole: "ASSISTANT CAMERA",
+  tvShows: [
+    { title: "Anh Trai Say Hi", meta: "Mùa 1 · Assistant Camera" },
+    { title: "Anh Trai Vượt Ngàn Chông Gai", meta: "Mùa 1 · Assistant Camera" },
+    { title: "Rap Việt", meta: "Mùa 3 · Assistant Camera" },
+    { title: "Em Xinh Say Hi", meta: "TV Show · Assistant Camera" },
+    { title: "Chiến Sĩ Quả Cảm", meta: "TV Show · Assistant Camera" },
+    { title: "Gia Đình Haha", meta: "TV Show · Assistant Camera" }
+  ],
+  cr3wBio:
+    "Phi hành đoàn quay dựng nhận sản xuất các thể loại sản phẩm truyền thông nghe nhìn với tất cả các giai đoạn.",
+  cr3wSub:
+    "Từ phim ngắn độc lập chinh chiến các liên hoan phim châu Á đến TVC, MV và dự án sáng tạo — CR3W vận hành trọn gói tiền kỳ, sản xuất và hậu kỳ tại TP. Hồ Chí Minh.",
+  cr3wEmail: "crewproduction.since2022@gmail.com",
+  cr3wFacebook: "https://www.facebook.com/crewproduction.2022",
+  cr3wInstagram: "https://www.instagram.com/cr3wproduction/",
+  cr3wBehance: "https://www.behance.net/crewproduction",
+  email: "lthientrung@gmail.com",
+  phone: "0346511650",
+  phoneDisplay: "0346 511 650",
+  facebook: "https://www.facebook.com/le.thien.trung.19826",
+  contactHeading: "Cùng tạo nên khung hình tiếp theo.",
+  contactSub:
+    "Nhận hợp tác dự án Đạo diễn, Dựng phim (Editor), Quay phim (DOP / Camera Op) và Ánh sáng (Gaffer / AC) tại TP. Hồ Chí Minh và các dự án quốc tế."
 };
 
 function normalizeProfile(input) {
+  const src = input && typeof input === "object" ? input : {};
   return {
-    avatar: (input && input.avatar) || DEFAULT_PROFILE.avatar,
-    heroMode: input && input.heroMode === "cr3w" ? "cr3w" : "portrait",
-    caption: (input && input.caption) || DEFAULT_PROFILE.caption
+    ...cloneData(DEFAULT_PROFILE),
+    ...src,
+    avatar: src.avatar || DEFAULT_PROFILE.avatar,
+    heroMode: src.heroMode === "cr3w" ? "cr3w" : "portrait",
+    skills: Array.isArray(src.skills) ? src.skills : cloneData(DEFAULT_PROFILE.skills),
+    experience: Array.isArray(src.experience) ? src.experience : cloneData(DEFAULT_PROFILE.experience),
+    education: Array.isArray(src.education) ? src.education : cloneData(DEFAULT_PROFILE.education),
+    tvShows: Array.isArray(src.tvShows) ? src.tvShows : cloneData(DEFAULT_PROFILE.tvShows)
   };
 }
 
@@ -152,6 +236,7 @@ const pfHighlights = document.getElementById("pfHighlights");
 const pfPinFeatured = document.getElementById("pfPinFeatured");
 const pfDesc = document.getElementById("pfDesc");
 const pfEnNote = document.getElementById("pfEnNote");
+const pfExtraContent = document.getElementById("pfExtraContent");
 const pfEmbedInput = document.getElementById("pfEmbedInput");
 const embedPreviewHint = document.getElementById("embedPreviewHint");
 const pfCover = document.getElementById("pfCover");
@@ -609,8 +694,144 @@ function applyProfileVisuals() {
   const prof = normalizeProfile(state.profile);
   state.profile = prof;
 
+  const fullName = `${prof.firstName || ""} ${prof.lastName || ""}`.trim() || "Lê Thiện Trung";
+
+  // Header
   if (headerAvatarImg) headerAvatarImg.src = prof.avatar;
+  const headerBrandName = document.getElementById("headerBrandName");
+  if (headerBrandName) headerBrandName.textContent = fullName.toUpperCase();
+
+  // Hero text & metrics
+  const heroEyebrow = document.getElementById("heroEyebrow");
+  const heroFirstName = document.getElementById("heroFirstName");
+  const heroLastName = document.getElementById("heroLastName");
+  const heroDescText = document.getElementById("heroDescText");
+  const heroTvCount = document.getElementById("heroTvCount");
+  const heroAwardsCount = document.getElementById("heroAwardsCount");
+  const heroAwardsLabel = document.getElementById("heroAwardsLabel");
+  const heroEmailBtn = document.getElementById("heroEmailBtn");
+  const heroRoleBadge = document.getElementById("heroRoleBadge");
+
+  if (heroEyebrow) heroEyebrow.textContent = prof.eyebrow;
+  if (heroFirstName) heroFirstName.textContent = prof.firstName;
+  if (heroLastName) heroLastName.textContent = prof.lastName;
+  if (heroDescText) heroDescText.textContent = prof.heroDesc;
+  if (heroTvCount) heroTvCount.textContent = String((prof.tvShows || []).length).padStart(2, "0");
+  if (heroAwardsCount) heroAwardsCount.textContent = prof.statAwards;
+  if (heroAwardsLabel) heroAwardsLabel.textContent = prof.statAwardsLabel;
+  if (heroEmailBtn) {
+    heroEmailBtn.dataset.copy = prof.email;
+    heroEmailBtn.textContent = `⧉ ${prof.email}`;
+  }
+  if (heroRoleBadge) heroRoleBadge.textContent = prof.roleBadge || "DIRECTOR / DOP";
+
+  // About & Profile
   if (aboutPortraitImg) aboutPortraitImg.src = prof.avatar;
+  const aboutLocationTag = document.getElementById("aboutLocationTag");
+  const aboutQuoteText = document.getElementById("aboutQuoteText");
+  const aboutSkillsList = document.getElementById("aboutSkillsList");
+  const aboutExperienceList = document.getElementById("aboutExperienceList");
+  const aboutEducationList = document.getElementById("aboutEducationList");
+
+  if (aboutLocationTag) aboutLocationTag.textContent = (prof.location || "").toUpperCase();
+  if (aboutQuoteText) aboutQuoteText.textContent = `“${prof.quote}”`;
+  if (aboutSkillsList) {
+    aboutSkillsList.innerHTML = (prof.skills || [])
+      .map(s => `<span>${escapeHtml(s)}</span>`)
+      .join("");
+  }
+  if (aboutExperienceList) {
+    aboutExperienceList.innerHTML = (prof.experience || [])
+      .map(
+        exp => `
+          <div class="tl-item">
+            <span class="tl-year">${escapeHtml(exp.period)}</span>
+            <div class="tl-body">
+              <h3>${escapeHtml(exp.title)}</h3>
+              <p>${escapeHtml(exp.desc)}</p>
+            </div>
+          </div>
+        `
+      )
+      .join("");
+  }
+  if (aboutEducationList) {
+    aboutEducationList.innerHTML = (prof.education || [])
+      .map(
+        edu => `
+          <div class="tl-item">
+            <span class="tl-year">${escapeHtml(edu.period)}</span>
+            <div class="tl-body">
+              <h3>${escapeHtml(edu.title)}</h3>
+              <p>${escapeHtml(edu.desc)}</p>
+            </div>
+          </div>
+        `
+      )
+      .join("");
+  }
+
+  // TV Show Credits
+  const tvKicker = document.getElementById("tvKicker");
+  const tvRoleTag = document.getElementById("tvRoleTag");
+  const tvCompanyLabel = document.getElementById("tvCompanyLabel");
+  const tvShowsGrid = document.getElementById("tvShowsGrid");
+  if (tvKicker) tvKicker.textContent = `BROADCAST // ${(prof.tvCompany || "ZOOM MEDIA").split("—")[0].trim()} (${prof.tvPeriod || ""})`;
+  if (tvRoleTag) tvRoleTag.textContent = `POSITION: ${prof.tvRole || "ASSISTANT CAMERA"}`;
+  if (tvCompanyLabel) tvCompanyLabel.textContent = prof.tvCompany || "";
+  if (tvShowsGrid) {
+    tvShowsGrid.innerHTML = (prof.tvShows || [])
+      .map(
+        (show, idx) => `
+          <div class="tv-item">
+            <span class="tv-ch">CH-${String(idx + 1).padStart(2, "0")}</span>
+            <h3>${escapeHtml(show.title)}</h3>
+            <span class="tv-meta">${escapeHtml(show.meta)}</span>
+          </div>
+        `
+      )
+      .join("");
+  }
+
+  // CR3W Production
+  const cr3wBioText = document.getElementById("cr3wBioText");
+  const cr3wSubText = document.getElementById("cr3wSubText");
+  const cr3wFbLink = document.getElementById("cr3wFbLink");
+  const cr3wIgLink = document.getElementById("cr3wIgLink");
+  const cr3wBeLink = document.getElementById("cr3wBeLink");
+  const cr3wEmailBtn = document.getElementById("cr3wEmailBtn");
+  const cr3wEmailDisplay = document.getElementById("cr3wEmailDisplay");
+
+  if (cr3wBioText) cr3wBioText.textContent = `“${prof.cr3wBio}”`;
+  if (cr3wSubText) cr3wSubText.textContent = prof.cr3wSub;
+  if (cr3wFbLink) cr3wFbLink.href = prof.cr3wFacebook;
+  if (cr3wIgLink) cr3wIgLink.href = prof.cr3wInstagram;
+  if (cr3wBeLink) cr3wBeLink.href = prof.cr3wBehance;
+  if (cr3wEmailBtn) cr3wEmailBtn.dataset.copy = prof.cr3wEmail;
+  if (cr3wEmailDisplay) cr3wEmailDisplay.textContent = prof.cr3wEmail;
+
+  // Contact
+  const contactHeadingText = document.getElementById("contactHeadingText");
+  const contactSubText = document.getElementById("contactSubText");
+  const contactEmailCard = document.getElementById("contactEmailCard");
+  const contactEmailVal = document.getElementById("contactEmailVal");
+  const contactPhoneCard = document.getElementById("contactPhoneCard");
+  const contactPhoneVal = document.getElementById("contactPhoneVal");
+  const contactFbCard = document.getElementById("contactFbCard");
+  const contactFbName = document.getElementById("contactFbName");
+  const contactCr3wCard = document.getElementById("contactCr3wCard");
+
+  if (contactHeadingText) contactHeadingText.textContent = prof.contactHeading;
+  if (contactSubText) contactSubText.textContent = prof.contactSub;
+  if (contactEmailCard) contactEmailCard.dataset.copy = prof.email;
+  if (contactEmailVal) contactEmailVal.textContent = prof.email;
+  if (contactPhoneCard) contactPhoneCard.dataset.copy = (prof.phone || "").replace(/\s+/g, "");
+  if (contactPhoneVal) contactPhoneVal.textContent = prof.phoneDisplay || prof.phone;
+  if (contactFbCard) contactFbCard.href = prof.facebook;
+  if (contactFbName) contactFbName.textContent = `${fullName} ↗`;
+  if (contactCr3wCard) contactCr3wCard.href = prof.cr3wFacebook;
+
+  // Studio layout preview sync
   if (studioProfilePreview) studioProfilePreview.src = prof.avatar;
   if (studioProfileAvatarInput && document.activeElement !== studioProfileAvatarInput) {
     studioProfileAvatarInput.value = prof.avatar;
@@ -619,6 +840,7 @@ function applyProfileVisuals() {
     r.checked = r.value === prof.heroMode;
   });
 
+  // Hero right-hand CRT frame
   if (crtCard && heroScreenWrap) {
     if (prof.heroMode === "cr3w") {
       crtCard.classList.remove("crt-portrait-card");
@@ -637,7 +859,7 @@ function applyProfileVisuals() {
       heroScreenWrap.innerHTML = `
         <img
           src="${escapeHtml(prof.avatar)}"
-          alt="Lê Thiện Trung — Director, Editor, DOP & Gaffer"
+          alt="${escapeHtml(fullName)}"
           class="crt-portrait-img"
           id="heroProfileImg"
         />
@@ -653,7 +875,7 @@ function applyProfileVisuals() {
           </div>
         </a>
       `;
-      if (heroPortraitCaption) heroPortraitCaption.textContent = prof.caption || "LÊ THIỆN TRUNG • HCMC";
+      if (heroPortraitCaption) heroPortraitCaption.textContent = prof.caption || `${fullName.toUpperCase()} • HCMC`;
     }
   }
 }
@@ -718,6 +940,16 @@ function openProjectById(id, updateHash = true) {
     <span class="block-label">TỔNG QUAN DỰ ÁN</span>
     <p>${escapeHtml(item.desc)}</p>
     ${item.enNote ? `<p class="en-note">“${escapeHtml(item.enNote)}”</p>` : ""}
+    ${
+      item.extraContent
+        ? `
+          <div class="ps-extra-box">
+            <span class="block-label" style="margin-bottom:8px;">CREDITS &amp; GHI CHÚ CHI TIẾT</span>
+            <p>${escapeHtml(item.extraContent)}</p>
+          </div>
+        `
+        : ""
+    }
   `;
 
   document.getElementById("psSpecs").innerHTML = `
@@ -880,9 +1112,11 @@ function switchStudioTab(tabName) {
   studioTabs.forEach(t => t.classList.toggle("active", t.dataset.studioTab === tabName));
   document.getElementById("studioPaneList").classList.toggle("active", tabName === "list");
   document.getElementById("studioPaneForm").classList.toggle("active", tabName === "form");
+  document.getElementById("studioPaneProfile").classList.toggle("active", tabName === "profile");
   document.getElementById("studioPaneLayout").classList.toggle("active", tabName === "layout");
   document.getElementById("studioPaneStorage").classList.toggle("active", tabName === "storage");
   if (tabName === "list") renderStudioList();
+  if (tabName === "profile") populateProfileContentForm();
   if (tabName === "layout") renderStudioLayoutList();
 }
 
@@ -1266,6 +1500,7 @@ function populateEditorForm(item) {
   pfPinFeatured.checked = item.id === state.featuredProjectId;
   pfDesc.value = item.desc || "";
   pfEnNote.value = item.enNote || "";
+  if (pfExtraContent) pfExtraContent.value = item.extraContent || "";
   pfEmbedInput.value = item.embedUrl || "";
   pfCover.value = item.cover || item.poster || "";
   pfUseAsPoster.checked = Boolean(item.poster);
@@ -1395,6 +1630,9 @@ projectEditorForm.addEventListener("submit", async e => {
   if (pfEnNote.value.trim()) record.enNote = pfEnNote.value.trim();
   else delete record.enNote;
 
+  if (pfExtraContent && pfExtraContent.value.trim()) record.extraContent = pfExtraContent.value.trim();
+  else delete record.extraContent;
+
   if (coverVal) record.cover = coverVal;
   else delete record.cover;
 
@@ -1430,6 +1668,181 @@ projectEditorForm.addEventListener("submit", async e => {
   resetEditorForm();
   switchStudioTab("list");
 });
+
+// ====================================
+// PROFILE CONTENT EDITOR TAB
+// ====================================
+let editExpList = [];
+let editEduList = [];
+let editTvList = [];
+
+const profileContentForm = document.getElementById("profileContentForm");
+const pcExpListEl = document.getElementById("pcExpList");
+const pcEduListEl = document.getElementById("pcEduList");
+const pcTvListEl = document.getElementById("pcTvList");
+
+function renderDynamicTimelineEditor(container, list, periodPlaceholder, titlePlaceholder, descPlaceholder) {
+  if (!container) return;
+  container.innerHTML = "";
+  list.forEach((entry, idx) => {
+    const card = document.createElement("div");
+    card.className = "dyn-entry-card";
+    card.innerHTML = `
+      <div class="dyn-entry-top">
+        <input type="text" class="studio-input" value="${escapeHtml(entry.period || "")}" placeholder="${periodPlaceholder}" />
+        <input type="text" class="studio-input" value="${escapeHtml(entry.title || "")}" placeholder="${titlePlaceholder}" />
+        <button type="button" class="mini-btn danger" title="Xoá mục">✕</button>
+      </div>
+      <input type="text" class="studio-input" value="${escapeHtml(entry.desc || "")}" placeholder="${descPlaceholder}" />
+    `;
+    const inputs = card.querySelectorAll("input");
+    inputs[0].addEventListener("input", e => (list[idx].period = e.target.value));
+    inputs[1].addEventListener("input", e => (list[idx].title = e.target.value));
+    inputs[2].addEventListener("input", e => (list[idx].desc = e.target.value));
+    card.querySelector("button").addEventListener("click", () => {
+      list.splice(idx, 1);
+      renderDynamicTimelineEditor(container, list, periodPlaceholder, titlePlaceholder, descPlaceholder);
+    });
+    container.appendChild(card);
+  });
+}
+
+function renderDynamicTvEditor() {
+  if (!pcTvListEl) return;
+  pcTvListEl.innerHTML = "";
+  editTvList.forEach((show, idx) => {
+    const row = document.createElement("div");
+    row.className = "dyn-tv-row";
+    row.innerHTML = `
+      <input type="text" class="studio-input" value="${escapeHtml(show.title || "")}" placeholder="Tên TV Show (VD: Rap Việt)" />
+      <input type="text" class="studio-input" value="${escapeHtml(show.meta || "")}" placeholder="Vai trò / Mùa (VD: Mùa 3 · Assistant Camera)" />
+      <button type="button" class="mini-btn danger" title="Xoá show">✕</button>
+    `;
+    const inputs = row.querySelectorAll("input");
+    inputs[0].addEventListener("input", e => (editTvList[idx].title = e.target.value));
+    inputs[1].addEventListener("input", e => (editTvList[idx].meta = e.target.value));
+    row.querySelector("button").addEventListener("click", () => {
+      editTvList.splice(idx, 1);
+      renderDynamicTvEditor();
+    });
+    pcTvListEl.appendChild(row);
+  });
+}
+
+function populateProfileContentForm() {
+  const p = normalizeProfile(state.profile);
+  const setVal = (id, v) => {
+    const el = document.getElementById(id);
+    if (el) el.value = v || "";
+  };
+  setVal("pcFirstName", p.firstName);
+  setVal("pcLastName", p.lastName);
+  setVal("pcEyebrow", p.eyebrow);
+  setVal("pcRoleBadge", p.roleBadge);
+  setVal("pcHeroDesc", p.heroDesc);
+  setVal("pcLocation", p.location);
+  setVal("pcStatAwards", p.statAwards);
+  setVal("pcStatAwardsLabel", p.statAwardsLabel);
+  setVal("pcQuote", p.quote);
+  setVal("pcSkills", (p.skills || []).join(", "));
+  setVal("pcTvCompany", p.tvCompany);
+  setVal("pcTvPeriod", p.tvPeriod);
+  setVal("pcTvRole", p.tvRole);
+  setVal("pcCr3wBio", p.cr3wBio);
+  setVal("pcCr3wSub", p.cr3wSub);
+  setVal("pcEmail", p.email);
+  setVal("pcPhone", p.phoneDisplay || p.phone);
+  setVal("pcFacebook", p.facebook);
+  setVal("pcCr3wEmail", p.cr3wEmail);
+  setVal("pcCr3wFb", p.cr3wFacebook);
+  setVal("pcCr3wIg", p.cr3wInstagram);
+  setVal("pcCr3wBe", p.cr3wBehance);
+  setVal("pcContactHeading", p.contactHeading);
+  setVal("pcContactSub", p.contactSub);
+
+  editExpList = cloneData(p.experience || []);
+  editEduList = cloneData(p.education || []);
+  editTvList = cloneData(p.tvShows || []);
+
+  renderDynamicTimelineEditor(pcExpListEl, editExpList, "2024 — NOW", "Chức danh / Công ty", "Mô tả công việc...");
+  renderDynamicTimelineEditor(pcEduListEl, editEduList, "2021 — 2026", "Ngành học", "Trường / Thành phố...");
+  renderDynamicTvEditor();
+}
+
+const pcAddExpBtn = document.getElementById("pcAddExpBtn");
+if (pcAddExpBtn) {
+  pcAddExpBtn.addEventListener("click", () => {
+    editExpList.unshift({ period: "2026 — NOW", title: "", desc: "" });
+    renderDynamicTimelineEditor(pcExpListEl, editExpList, "2024 — NOW", "Chức danh / Công ty", "Mô tả công việc...");
+  });
+}
+
+const pcAddEduBtn = document.getElementById("pcAddEduBtn");
+if (pcAddEduBtn) {
+  pcAddEduBtn.addEventListener("click", () => {
+    editEduList.unshift({ period: "2026", title: "", desc: "" });
+    renderDynamicTimelineEditor(pcEduListEl, editEduList, "2021 — 2026", "Ngành học", "Trường / Thành phố...");
+  });
+}
+
+const pcAddTvBtn = document.getElementById("pcAddTvBtn");
+if (pcAddTvBtn) {
+  pcAddTvBtn.addEventListener("click", () => {
+    editTvList.push({ title: "", meta: "TV Show · Assistant Camera" });
+    renderDynamicTvEditor();
+  });
+}
+
+const pcCancelBtn = document.getElementById("pcCancelBtn");
+if (pcCancelBtn) pcCancelBtn.addEventListener("click", closeStudio);
+
+if (profileContentForm) {
+  profileContentForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const getVal = id => (document.getElementById(id)?.value || "").trim();
+    const firstName = getVal("pcFirstName") || "Lê Thiện";
+    const lastName = getVal("pcLastName") || "Trung";
+    const phoneRaw = getVal("pcPhone");
+
+    state.profile = normalizeProfile({
+      ...state.profile,
+      firstName,
+      lastName,
+      caption: `${firstName} ${lastName}`.toUpperCase() + " • HCMC",
+      eyebrow: getVal("pcEyebrow"),
+      roleBadge: getVal("pcRoleBadge"),
+      heroDesc: getVal("pcHeroDesc"),
+      location: getVal("pcLocation"),
+      statAwards: getVal("pcStatAwards"),
+      statAwardsLabel: getVal("pcStatAwardsLabel"),
+      quote: getVal("pcQuote"),
+      skills: getVal("pcSkills")
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean),
+      experience: editExpList.filter(x => x.title.trim() || x.period.trim()),
+      education: editEduList.filter(x => x.title.trim() || x.period.trim()),
+      tvCompany: getVal("pcTvCompany"),
+      tvPeriod: getVal("pcTvPeriod"),
+      tvRole: getVal("pcTvRole"),
+      tvShows: editTvList.filter(x => x.title.trim()),
+      cr3wBio: getVal("pcCr3wBio"),
+      cr3wSub: getVal("pcCr3wSub"),
+      email: getVal("pcEmail"),
+      phone: phoneRaw.replace(/\s+/g, ""),
+      phoneDisplay: phoneRaw,
+      facebook: getVal("pcFacebook"),
+      cr3wEmail: getVal("pcCr3wEmail"),
+      cr3wFacebook: getVal("pcCr3wFb"),
+      cr3wInstagram: getVal("pcCr3wIg"),
+      cr3wBehance: getVal("pcCr3wBe"),
+      contactHeading: getVal("pcContactHeading"),
+      contactSub: getVal("pcContactSub")
+    });
+
+    await persistAll("Đã lưu toàn bộ nội dung Profile & Trang!");
+  });
+}
 
 // Storage & Publish Actions
 saveToDiskBtn.addEventListener("click", () => saveToDiskServer(false));

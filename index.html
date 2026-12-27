@@ -27,7 +27,7 @@
       <a href="#top" class="logo-wrap">
         <img src="assets/portrait.png" alt="Lê Thiện Trung" class="logo-img" id="headerAvatarImg" />
         <div class="logo-stack">
-          <span class="logo-text">LÊ THIỆN TRUNG</span>
+          <span class="logo-text" id="headerBrandName">LÊ THIỆN TRUNG</span>
           <span class="logo-sub">CR3W PRODUCTION</span>
         </div>
       </a>
@@ -82,12 +82,12 @@
     <!-- Hero Section -->
     <section class="hero container">
       <div class="hero-copy">
-        <span class="eyebrow">DIRECTOR • EDITOR • DOP • GAFFER // HCMC</span>
-        <h1 class="monumental">
-          Lê Thiện<br />
-          <span class="italic-glow">Trung</span>
+        <span class="eyebrow" id="heroEyebrow">DIRECTOR • EDITOR • DOP • GAFFER // HCMC</span>
+        <h1 class="monumental" id="heroNameHeading">
+          <span id="heroFirstName">Lê Thiện</span><br />
+          <span class="italic-glow" id="heroLastName">Trung</span>
         </h1>
-        <p class="hero-desc">
+        <p class="hero-desc" id="heroDescText">
           Hands-on production crew thuộc <strong>CR3W Production</strong>. Kinh nghiệm thực chiến từ tiền kỳ đến hậu kỳ:
           dựng phim (Editor), quay phim (DOP / Camera Operator), ánh sáng (Gaffer / AC) và đạo diễn phim ngắn.
         </p>
@@ -98,12 +98,12 @@
             <span class="metric-label">Dự án Phim &amp; Commercial</span>
           </div>
           <div class="metric-item">
-            <span class="metric-val">06</span>
+            <span class="metric-val" id="heroTvCount">06</span>
             <span class="metric-label">TV Shows (Zoom Media)</span>
           </div>
           <div class="metric-item">
-            <span class="metric-val">10+</span>
-            <span class="metric-label">LHP &amp; Giải thưởng</span>
+            <span class="metric-val" id="heroAwardsCount">10+</span>
+            <span class="metric-label" id="heroAwardsLabel">LHP &amp; Giải thưởng</span>
           </div>
         </div>
 
@@ -114,7 +114,7 @@
           <a href="#featured" class="btn btn-ghost">
             ✦ Phim nổi bật
           </a>
-          <button type="button" class="btn btn-ghost copy-trigger" data-copy="lthientrung@gmail.com">
+          <button type="button" class="btn btn-ghost copy-trigger" id="heroEmailBtn" data-copy="lthientrung@gmail.com">
             ⧉ lthientrung@gmail.com
           </button>
         </div>
@@ -144,7 +144,7 @@
           </div>
           <div class="crt-caption">
             <span id="heroPortraitCaption">LÊ THIỆN TRUNG • HCMC</span>
-            <span>DIRECTOR / DOP</span>
+            <span id="heroRoleBadge">DIRECTOR / DOP</span>
           </div>
         </div>
       </div>
@@ -209,50 +209,19 @@
     <section id="credits" class="section container reveal">
       <div class="sec-head">
         <div>
-          <span class="sec-kicker">BROADCAST // ZOOM MEDIA (2023 — 2025)</span>
+          <span class="sec-kicker" id="tvKicker">BROADCAST // ZOOM MEDIA (2023 — 2025)</span>
           <h2 class="sec-title">TV Show <em class="accent-italic">Credits</em></h2>
         </div>
-        <span class="sec-meta-tag">POSITION: ASSISTANT CAMERA</span>
+        <span class="sec-meta-tag" id="tvRoleTag">POSITION: ASSISTANT CAMERA</span>
       </div>
 
       <div class="broadcast-panel">
         <div class="broadcast-header">
           <span class="rec-mini"><span class="rec-dot"></span> ON-SET BROADCAST LOG</span>
-          <span>ZOOM MEDIA — HO CHI MINH CITY</span>
+          <span id="tvCompanyLabel">ZOOM MEDIA — HO CHI MINH CITY</span>
         </div>
 
-        <div class="tv-grid">
-          <div class="tv-item">
-            <span class="tv-ch">CH-01</span>
-            <h3>Anh Trai Say Hi</h3>
-            <span class="tv-meta">Mùa 1 · Assistant Camera</span>
-          </div>
-          <div class="tv-item">
-            <span class="tv-ch">CH-02</span>
-            <h3>Anh Trai Vượt Ngàn Chông Gai</h3>
-            <span class="tv-meta">Mùa 1 · Assistant Camera</span>
-          </div>
-          <div class="tv-item">
-            <span class="tv-ch">CH-03</span>
-            <h3>Rap Việt</h3>
-            <span class="tv-meta">Mùa 3 · Assistant Camera</span>
-          </div>
-          <div class="tv-item">
-            <span class="tv-ch">CH-04</span>
-            <h3>Em Xinh Say Hi</h3>
-            <span class="tv-meta">TV Show · Assistant Camera</span>
-          </div>
-          <div class="tv-item">
-            <span class="tv-ch">CH-05</span>
-            <h3>Chiến Sĩ Quả Cảm</h3>
-            <span class="tv-meta">TV Show · Assistant Camera</span>
-          </div>
-          <div class="tv-item">
-            <span class="tv-ch">CH-06</span>
-            <h3>Gia Đình Haha</h3>
-            <span class="tv-meta">TV Show · Assistant Camera</span>
-          </div>
-        </div>
+        <div class="tv-grid" id="tvShowsGrid"></div>
 
         <div class="bts-strip">
           <div class="bts-strip-head">
@@ -278,7 +247,7 @@
           <span class="sec-kicker">DOSSIER // PROFILE</span>
           <h2 class="sec-title">About &amp; <em class="accent-italic">Experience</em></h2>
         </div>
-        <span class="sec-meta-tag">HO CHI MINH CITY, VIETNAM</span>
+        <span class="sec-meta-tag" id="aboutLocationTag">HO CHI MINH CITY, VIETNAM</span>
       </div>
 
       <div class="about-grid">
@@ -298,74 +267,23 @@
 
           <div class="skills-box">
             <span class="block-label">CORE SKILLS</span>
-            <div class="skill-tags">
-              <span>Film Directing</span>
-              <span>Video Editing</span>
-              <span>Cinematography (DOP)</span>
-              <span>Camera Operation</span>
-              <span>Lighting &amp; Gaffer</span>
-              <span>Assistant Camera</span>
-              <span>Equipment Handling</span>
-              <span>Footage Management</span>
-              <span>On-set Workflows</span>
-              <span>Post-Production</span>
-            </div>
+            <div class="skill-tags" id="aboutSkillsList"></div>
           </div>
         </div>
 
         <div class="dossier-col">
-          <blockquote class="dossier-quote">
+          <blockquote class="dossier-quote" id="aboutQuoteText">
             “Skilled in camera &amp; lighting setup, equipment handling, footage management, on-set workflows, and post-production.”
           </blockquote>
 
           <div class="timeline-group">
             <span class="block-label">WORK EXPERIENCE</span>
-            <div class="timeline">
-              <div class="tl-item">
-                <span class="tl-year">2024 — NOW</span>
-                <div class="tl-body">
-                  <h3>Freelance Editor &amp; Camera Operator</h3>
-                  <p>Ho Chi Minh City, Vietnam · Phim ngắn, TVC thương mại, MV &amp; nội dung mạng xã hội.</p>
-                </div>
-              </div>
-
-              <div class="tl-item">
-                <span class="tl-year">2025 — 2026</span>
-                <div class="tl-body">
-                  <h3>Video Editor — MOCO &amp; Tatler</h3>
-                  <p>Ho Chi Minh City, Vietnam · Dựng hậu kỳ các chiến dịch thời trang &amp; thương hiệu (Grand Hour, Heritage Fashion Icons...).</p>
-                </div>
-              </div>
-
-              <div class="tl-item">
-                <span class="tl-year">2023 — 2025</span>
-                <div class="tl-body">
-                  <h3>Freelance Camera Assistant — Zoom Media</h3>
-                  <p>Ho Chi Minh City, Vietnam · Hỗ trợ máy quay trên trường quay các đại show truyền hình hàng đầu.</p>
-                </div>
-              </div>
-            </div>
+            <div class="timeline" id="aboutExperienceList"></div>
           </div>
 
           <div class="timeline-group">
             <span class="block-label">EDUCATION</span>
-            <div class="timeline">
-              <div class="tl-item">
-                <span class="tl-year">2021 — 2026</span>
-                <div class="tl-body">
-                  <h3>Media Production &amp; Management</h3>
-                  <p>Đại học Hoa Sen (Hoa Sen University) — TP. Hồ Chí Minh, Việt Nam</p>
-                </div>
-              </div>
-
-              <div class="tl-item">
-                <span class="tl-year">2019 — 2020</span>
-                <div class="tl-body">
-                  <h3>Graphic Design</h3>
-                  <p>George Brown College — Toronto, Canada</p>
-                </div>
-              </div>
-            </div>
+            <div class="timeline" id="aboutEducationList"></div>
           </div>
 
           <div class="role-quick-nav">
@@ -401,10 +319,10 @@
             </div>
           </div>
 
-          <p class="cr3w-bio">
+          <p class="cr3w-bio" id="cr3wBioText">
             “Phi hành đoàn quay dựng nhận sản xuất các thể loại sản phẩm truyền thông nghe nhìn với tất cả các giai đoạn.”
           </p>
-          <p class="cr3w-sub">
+          <p class="cr3w-sub" id="cr3wSubText">
             Từ phim ngắn độc lập chinh chiến các liên hoan phim châu Á đến TVC, MV và dự án sáng tạo — CR3W vận hành trọn gói tiền kỳ, sản xuất và hậu kỳ tại TP. Hồ Chí Minh.
           </p>
 
@@ -414,6 +332,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-primary"
+              id="cr3wFbLink"
             >
               Facebook CR3W ↗
             </a>
@@ -422,6 +341,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-ghost"
+              id="cr3wIgLink"
             >
               Instagram ↗
             </a>
@@ -430,12 +350,14 @@
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-ghost"
+              id="cr3wBeLink"
             >
               Behance ↗
             </a>
             <button
               type="button"
               class="btn btn-ghost copy-trigger"
+              id="cr3wEmailBtn"
               data-copy="crewproduction.since2022@gmail.com"
             >
               ⧉ Email CR3W
@@ -449,7 +371,7 @@
           </div>
           <div class="cr3w-meta-bar">
             <span>HO CHI MINH CITY, VN</span>
-            <span>crewproduction.since2022@gmail.com</span>
+            <span id="cr3wEmailDisplay">crewproduction.since2022@gmail.com</span>
           </div>
         </div>
       </div>
@@ -459,22 +381,22 @@
     <section id="contact" class="section container reveal">
       <div class="contact-box">
         <span class="sec-kicker">BOOKING &amp; COLLABORATION // OPEN FOR PROJECTS</span>
-        <h2 class="contact-heading">
+        <h2 class="contact-heading" id="contactHeadingText">
           Cùng tạo nên <em class="accent-italic">khung hình tiếp theo.</em>
         </h2>
-        <p class="contact-sub">
+        <p class="contact-sub" id="contactSubText">
           Nhận hợp tác dự án Đạo diễn, Dựng phim (Editor), Quay phim (DOP / Camera Op) và Ánh sáng (Gaffer / AC) tại TP. Hồ Chí Minh và các dự án quốc tế.
         </p>
 
         <div class="contact-cards">
-          <button type="button" class="contact-card copy-trigger" data-copy="lthientrung@gmail.com">
+          <button type="button" class="contact-card copy-trigger" id="contactEmailCard" data-copy="lthientrung@gmail.com">
             <span class="cc-label">EMAIL CÁ NHÂN (CLICK TO COPY)</span>
-            <span class="cc-val">lthientrung@gmail.com</span>
+            <span class="cc-val" id="contactEmailVal">lthientrung@gmail.com</span>
           </button>
 
-          <button type="button" class="contact-card copy-trigger" data-copy="0346511650">
+          <button type="button" class="contact-card copy-trigger" id="contactPhoneCard" data-copy="0346511650">
             <span class="cc-label">ĐIỆN THOẠI (CLICK TO COPY)</span>
-            <span class="cc-val">0346 511 650</span>
+            <span class="cc-val" id="contactPhoneVal">0346 511 650</span>
           </button>
 
           <a
@@ -482,9 +404,10 @@
             target="_blank"
             rel="noopener noreferrer"
             class="contact-card"
+            id="contactFbCard"
           >
             <span class="cc-label">FACEBOOK CÁ NHÂN</span>
-            <span class="cc-val">Lê Thiện Trung ↗</span>
+            <span class="cc-val" id="contactFbName">Lê Thiện Trung ↗</span>
           </a>
 
           <a
@@ -492,6 +415,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="contact-card"
+            id="contactCr3wCard"
           >
             <span class="cc-label">PRODUCTION COLLECTIVE</span>
             <span class="cc-val">CR3W Production ↗</span>
@@ -593,10 +517,13 @@
 
       <div class="studio-tabs" role="tablist">
         <button type="button" class="studio-tab active" data-studio-tab="list">
-          📂 Danh sách dự án (<span id="studioCount">16</span>)
+          📂 Dự án (<span id="studioCount">16</span>)
         </button>
         <button type="button" class="studio-tab" data-studio-tab="form" id="studioFormTabBtn">
           ＋ Thêm / Sửa dự án
+        </button>
+        <button type="button" class="studio-tab" data-studio-tab="profile">
+          👤 Nội dung Profile
         </button>
         <button type="button" class="studio-tab" data-studio-tab="layout">
           🧩 Bố cục &amp; Ảnh Profile
@@ -717,6 +644,16 @@
               <textarea id="pfEnNote" class="studio-textarea" rows="2" placeholder="English synopsis or director's note (optional)..."></textarea>
             </label>
 
+            <label class="form-field">
+              <span>Nội dung mở rộng / Ekip Credits / Ghi chú hậu trường (tuỳ chọn)</span>
+              <textarea
+                id="pfExtraContent"
+                class="studio-textarea"
+                rows="4"
+                placeholder="Thêm chi tiết tuỳ ý (mỗi dòng là một mục), VD:&#10;• Đạo diễn hình ảnh (DOP): Hào Khang&#10;• Thiết bị quay: Sony FX3 / Anamorphic&#10;• Ghi chú hậu kỳ: Dựng nhịp nhanh, chỉnh màu DaVinci Resolve..."
+              ></textarea>
+            </label>
+
             <!-- Smart Video Embed -->
             <label class="form-field">
               <span>Link Video phát trực tiếp (YouTube / YouTube Shorts / Google Drive)</span>
@@ -787,7 +724,176 @@
           </form>
         </div>
 
-        <!-- TAB 3: Section Order & Personal Profile Photo -->
+        <!-- TAB 3: Profile, Bio, Experience, Education, TV Shows & Contact Content Editor -->
+        <div class="studio-pane" id="studioPaneProfile">
+          <form id="profileContentForm" class="studio-form">
+            <div class="form-banner">
+              <strong>Chỉnh sửa toàn bộ nội dung Profile, Kinh nghiệm, TV Shows &amp; Liên hệ</strong>
+              <button type="submit" class="btn btn-primary" style="padding:8px 14px;">💾 Lưu nội dung Profile</button>
+            </div>
+
+            <!-- Hero Identity -->
+            <div class="form-section-box">
+              <div class="form-box-head"><span>01 // GIỚI THIỆU ĐẦU TRANG (HERO)</span></div>
+              <div class="form-grid-2">
+                <label class="form-field">
+                  <span>Họ &amp; Tên đệm (dòng 1)</span>
+                  <input type="text" id="pcFirstName" class="studio-input" required />
+                </label>
+                <label class="form-field">
+                  <span>Tên chính phát sáng (dòng 2)</span>
+                  <input type="text" id="pcLastName" class="studio-input" required />
+                </label>
+              </div>
+              <div class="form-grid-2" style="margin-top:12px;">
+                <label class="form-field">
+                  <span>Dòng vai trò trên cùng (Eyebrow)</span>
+                  <input type="text" id="pcEyebrow" class="studio-input" />
+                </label>
+                <label class="form-field">
+                  <span>Nhãn dưới khung ảnh Hero</span>
+                  <input type="text" id="pcRoleBadge" class="studio-input" placeholder="VD: DIRECTOR / DOP" />
+                </label>
+              </div>
+              <label class="form-field" style="margin-top:12px;">
+                <span>Đoạn giới thiệu Hero</span>
+                <textarea id="pcHeroDesc" class="studio-textarea" rows="3"></textarea>
+              </label>
+              <div class="form-grid-3" style="margin-top:12px;">
+                <label class="form-field">
+                  <span>Địa điểm (Location)</span>
+                  <input type="text" id="pcLocation" class="studio-input" />
+                </label>
+                <label class="form-field">
+                  <span>Số liệu LHP / Giải thưởng</span>
+                  <input type="text" id="pcStatAwards" class="studio-input" placeholder="VD: 10+" />
+                </label>
+                <label class="form-field">
+                  <span>Nhãn ô số liệu 3</span>
+                  <input type="text" id="pcStatAwardsLabel" class="studio-input" placeholder="VD: LHP & Giải thưởng" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Quote & Skills -->
+            <div class="form-section-box">
+              <div class="form-box-head"><span>02 // TRÍCH DẪN &amp; KỸ NĂNG (ABOUT)</span></div>
+              <label class="form-field">
+                <span>Câu trích dẫn nổi bật (Quote)</span>
+                <textarea id="pcQuote" class="studio-textarea" rows="2"></textarea>
+              </label>
+              <label class="form-field" style="margin-top:12px;">
+                <span>Danh sách kỹ năng (ngăn cách bằng dấu phẩy)</span>
+                <textarea id="pcSkills" class="studio-textarea" rows="2" placeholder="Film Directing, Video Editing, DOP, Gaffer..."></textarea>
+              </label>
+            </div>
+
+            <!-- Work Experience -->
+            <div class="form-section-box">
+              <div class="form-box-head">
+                <span>03 // KINH NGHIỆM LÀM VIỆC (WORK EXPERIENCE)</span>
+                <button type="button" class="upload-pill" id="pcAddExpBtn">＋ Thêm kinh nghiệm</button>
+              </div>
+              <div class="dynamic-entries-list" id="pcExpList"></div>
+            </div>
+
+            <!-- Education -->
+            <div class="form-section-box">
+              <div class="form-box-head">
+                <span>04 // HỌC VẤN (EDUCATION)</span>
+                <button type="button" class="upload-pill" id="pcAddEduBtn">＋ Thêm học vấn</button>
+              </div>
+              <div class="dynamic-entries-list" id="pcEduList"></div>
+            </div>
+
+            <!-- TV Show Credits -->
+            <div class="form-section-box">
+              <div class="form-box-head">
+                <span>05 // TV SHOW CREDITS</span>
+                <button type="button" class="upload-pill" id="pcAddTvBtn">＋ Thêm TV Show</button>
+              </div>
+              <div class="form-grid-3" style="margin-bottom:12px;">
+                <label class="form-field">
+                  <span>Đơn vị sản xuất</span>
+                  <input type="text" id="pcTvCompany" class="studio-input" />
+                </label>
+                <label class="form-field">
+                  <span>Giai đoạn</span>
+                  <input type="text" id="pcTvPeriod" class="studio-input" />
+                </label>
+                <label class="form-field">
+                  <span>Vị trí chung</span>
+                  <input type="text" id="pcTvRole" class="studio-input" />
+                </label>
+              </div>
+              <div class="dynamic-entries-list" id="pcTvList"></div>
+            </div>
+
+            <!-- CR3W & Contact -->
+            <div class="form-section-box">
+              <div class="form-box-head"><span>06 // CR3W PRODUCTION &amp; THÔNG TIN LIÊN HỆ</span></div>
+              <label class="form-field">
+                <span>Giới thiệu CR3W (câu chính)</span>
+                <textarea id="pcCr3wBio" class="studio-textarea" rows="2"></textarea>
+              </label>
+              <label class="form-field" style="margin-top:10px;">
+                <span>Mô tả thêm về CR3W</span>
+                <textarea id="pcCr3wSub" class="studio-textarea" rows="2"></textarea>
+              </label>
+              <div class="form-grid-2" style="margin-top:12px;">
+                <label class="form-field">
+                  <span>Email cá nhân</span>
+                  <input type="email" id="pcEmail" class="studio-input" />
+                </label>
+                <label class="form-field">
+                  <span>Số điện thoại</span>
+                  <input type="text" id="pcPhone" class="studio-input" />
+                </label>
+              </div>
+              <div class="form-grid-2" style="margin-top:12px;">
+                <label class="form-field">
+                  <span>Facebook cá nhân</span>
+                  <input type="url" id="pcFacebook" class="studio-input" />
+                </label>
+                <label class="form-field">
+                  <span>Email CR3W</span>
+                  <input type="email" id="pcCr3wEmail" class="studio-input" />
+                </label>
+              </div>
+              <div class="form-grid-3" style="margin-top:12px;">
+                <label class="form-field">
+                  <span>Facebook CR3W</span>
+                  <input type="url" id="pcCr3wFb" class="studio-input" />
+                </label>
+                <label class="form-field">
+                  <span>Instagram CR3W</span>
+                  <input type="url" id="pcCr3wIg" class="studio-input" />
+                </label>
+                <label class="form-field">
+                  <span>Behance CR3W</span>
+                  <input type="url" id="pcCr3wBe" class="studio-input" />
+                </label>
+              </div>
+              <div class="form-grid-2" style="margin-top:12px;">
+                <label class="form-field">
+                  <span>Tiêu đề mục Contact</span>
+                  <input type="text" id="pcContactHeading" class="studio-input" />
+                </label>
+                <label class="form-field">
+                  <span>Mô tả ngắn mục Contact</span>
+                  <input type="text" id="pcContactSub" class="studio-input" />
+                </label>
+              </div>
+            </div>
+
+            <div class="form-submit-bar">
+              <button type="submit" class="btn btn-primary">💾 Lưu toàn bộ nội dung Profile</button>
+              <button type="button" class="btn btn-ghost" id="pcCancelBtn">Đóng</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 4: Section Order & Personal Profile Photo -->
         <div class="studio-pane" id="studioPaneLayout">
           <div class="profile-photo-card">
             <div class="profile-photo-preview">
