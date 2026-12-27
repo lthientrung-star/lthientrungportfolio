@@ -459,6 +459,106 @@ h1.monumental {
   background: #10171a;
 }
 
+.crt-card.crt-portrait-card {
+  max-width: 390px;
+}
+
+.crt-card.crt-banner-mode {
+  max-width: 490px;
+}
+
+.crt-portrait-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.hero-cr3w-chip {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(11, 16, 17, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(92, 225, 214, 0.45);
+  text-decoration: none;
+  color: var(--text-main);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.hero-cr3w-chip:hover {
+  border-color: var(--crt-bright);
+  background: rgba(16, 26, 27, 0.94);
+  transform: translateY(-2px);
+}
+
+.hero-cr3w-chip img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--crt-bright);
+  flex-shrink: 0;
+}
+
+.hero-cr3w-chip strong {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 0.48rem;
+  color: var(--crt-bright);
+  letter-spacing: 0.8px;
+  margin-bottom: 2px;
+}
+
+.hero-cr3w-chip span {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.profile-photo-card {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+  background: linear-gradient(145deg, #141c1e, #0f1416);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.profile-photo-preview {
+  width: 120px;
+  height: 150px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--crt-bright);
+  box-shadow: 0 0 18px var(--crt-glow);
+  background: #090d0e;
+}
+
+.profile-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .crt-banner-img {
   width: 100%;
   aspect-ratio: 2.55 / 1;
@@ -2218,6 +2318,117 @@ h1.monumental {
   color: var(--text-muted);
 }
 
+#mobileNavLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-hidden {
+  display: none !important;
+}
+
+.layout-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.layout-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.layout-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.layout-row {
+  display: grid;
+  grid-template-columns: 36px 46px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: 12px;
+  transition: border-color 0.2s, opacity 0.2s, background 0.2s, transform 0.2s;
+  cursor: grab;
+}
+
+.layout-row:hover {
+  border-color: var(--border-strong);
+}
+
+.layout-row.dragging {
+  opacity: 0.45;
+  border-color: var(--crt-bright);
+  cursor: grabbing;
+}
+
+.layout-row.drag-over {
+  border-color: var(--crt-bright);
+  background: rgba(41, 158, 147, 0.14);
+  transform: scale(1.01);
+}
+
+.layout-row.is-hidden-sec {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.drag-handle {
+  font-size: 1.15rem;
+  color: var(--crt-bright);
+  text-align: center;
+  user-select: none;
+  letter-spacing: -2px;
+}
+
+.layout-order-num {
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  color: var(--crt-bright);
+  background: rgba(41, 158, 147, 0.14);
+  border: 1px solid var(--border-line);
+  border-radius: 6px;
+  padding: 6px 0;
+  text-align: center;
+}
+
+.layout-row-info strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #ffffff;
+}
+
+.layout-row-info span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.layout-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mini-btn.vis-off {
+  color: var(--text-muted);
+  border-style: dashed;
+}
+
 /* Fullscreen Lightbox */
 .lightbox-bg {
   position: fixed;
@@ -2367,7 +2578,8 @@ h1.monumental {
   .studio-toolbar,
   .studio-row,
   .form-grid-2,
-  .editor-link-row {
+  .editor-link-row,
+  .profile-photo-card {
     grid-template-columns: 1fr;
   }
 }

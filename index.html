@@ -25,14 +25,14 @@
   <header class="site-header">
     <div class="container nav">
       <a href="#top" class="logo-wrap">
-        <img src="assets/cr3w-logo.jpg" alt="CR3W Production Logo" class="logo-img" />
+        <img src="assets/portrait.png" alt="Lê Thiện Trung" class="logo-img" id="headerAvatarImg" />
         <div class="logo-stack">
           <span class="logo-text">LÊ THIỆN TRUNG</span>
           <span class="logo-sub">CR3W PRODUCTION</span>
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="Main Navigation">
+      <nav class="nav-links" id="desktopNavLinks" aria-label="Main Navigation">
         <a href="#featured">Featured</a>
         <a href="#work">Selected Works</a>
         <a href="#credits">TV Credits</a>
@@ -64,12 +64,14 @@
 
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <a href="#featured" class="mobile-link">01. Featured Film</a>
-      <a href="#work" class="mobile-link">02. Selected Works</a>
-      <a href="#credits" class="mobile-link">03. TV Show Credits</a>
-      <a href="#about" class="mobile-link">04. Profile &amp; Experience</a>
-      <a href="#cr3w" class="mobile-link">05. CR3W Production</a>
-      <a href="#contact" class="mobile-link">06. Contact &amp; Booking</a>
+      <div id="mobileNavLinks">
+        <a href="#featured" class="mobile-link">01. Featured Film</a>
+        <a href="#work" class="mobile-link">02. Selected Works</a>
+        <a href="#credits" class="mobile-link">03. TV Show Credits</a>
+        <a href="#about" class="mobile-link">04. Profile &amp; Experience</a>
+        <a href="#cr3w" class="mobile-link">05. CR3W Production</a>
+        <a href="#contact" class="mobile-link">06. Contact &amp; Booking</a>
+      </div>
       <button type="button" class="mobile-link mobile-studio-btn" id="openStudioMobileBtn">
         ⚙ Studio Settings (Thêm / Sửa dự án)
       </button>
@@ -118,19 +120,31 @@
         </div>
       </div>
 
-      <!-- 3D Tilted CRT Stage with real CR3W Banner -->
+      <!-- 3D Tilted Personal Portrait / CRT Stage -->
       <div class="crt-stage" id="crtStage">
-        <div class="crt-card" id="crtCard">
-          <div class="crt-screen-wrap">
-            <img src="assets/cr3w-banner.png" alt="CR3W Production CRT Banner" class="crt-banner-img" />
+        <div class="crt-card crt-portrait-card" id="crtCard">
+          <div class="crt-screen-wrap" id="heroScreenWrap">
+            <img
+              src="assets/portrait.png"
+              alt="Lê Thiện Trung — Director, Editor, DOP & Gaffer"
+              class="crt-portrait-img"
+              id="heroProfileImg"
+            />
             <div class="crt-hud-top">
-              <span>CH-01 // AV</span>
+              <span>REC // ISO 800</span>
               <span>24FPS</span>
             </div>
+            <a href="#cr3w" class="hero-cr3w-chip" title="Xem nhóm CR3W Production">
+              <img src="assets/cr3w-logo.jpg" alt="CR3W" />
+              <div>
+                <strong>CR3W PRODUCTION</strong>
+                <span>MEMBER • EST. 2022</span>
+              </div>
+            </a>
           </div>
           <div class="crt-caption">
-            <span>CR3W PRODUCTION</span>
-            <span>EST. 2022 • HCMC</span>
+            <span id="heroPortraitCaption">LÊ THIỆN TRUNG • HCMC</span>
+            <span>DIRECTOR / DOP</span>
           </div>
         </div>
       </div>
@@ -144,6 +158,8 @@
       </div>
     </div>
 
+    <!-- Reorderable Sections Container -->
+    <div id="sectionsContainer">
     <!-- Dynamic Featured Film Spotlight -->
     <section id="featured" class="section container reveal">
       <div class="sec-head">
@@ -272,6 +288,7 @@
               src="assets/portrait.png"
               alt="Lê Thiện Trung trên phim trường"
               class="portrait-img"
+              id="aboutPortraitImg"
               loading="lazy"
             />
             <span class="vf-tag vf-tl">ISO 800</span>
@@ -482,6 +499,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="container site-footer">
@@ -579,6 +597,9 @@
         </button>
         <button type="button" class="studio-tab" data-studio-tab="form" id="studioFormTabBtn">
           ＋ Thêm / Sửa dự án
+        </button>
+        <button type="button" class="studio-tab" data-studio-tab="layout">
+          🧩 Bố cục &amp; Ảnh Profile
         </button>
         <button type="button" class="studio-tab" data-studio-tab="storage">
           💾 Xuất bản &amp; Cài đặt
@@ -766,7 +787,60 @@
           </form>
         </div>
 
-        <!-- TAB 3: Publish / Export / Settings -->
+        <!-- TAB 3: Section Order & Personal Profile Photo -->
+        <div class="studio-pane" id="studioPaneLayout">
+          <div class="profile-photo-card">
+            <div class="profile-photo-preview">
+              <img src="assets/portrait.png" alt="Ảnh Profile cá nhân" id="studioProfilePreview" />
+            </div>
+            <div class="profile-photo-controls">
+              <span class="block-label" style="margin-bottom:6px;">NHẬN DIỆN CÁ NHÂN // ẢNH PROFILE ĐẦU TRANG</span>
+              <p class="field-tip" style="margin-bottom:12px;">
+                Ảnh profile của bạn sẽ hiển thị nổi bật ngay ở Hero đầu trang, góc trái thanh menu và mục Profile. Bạn có thể đổi ảnh mới bất cứ lúc nào từ máy tính.
+              </p>
+              <div class="inline-add-row" style="margin-bottom:10px;">
+                <input
+                  type="text"
+                  id="studioProfileAvatarInput"
+                  class="studio-input"
+                  placeholder="assets/portrait.png hoặc URL ảnh của bạn..."
+                />
+                <label class="upload-pill">
+                  ⬆ Đổi ảnh từ máy
+                  <input type="file" id="studioProfileFile" accept="image/*" hidden />
+                </label>
+              </div>
+              <div class="profile-mode-row">
+                <label class="cat-check">
+                  <input type="radio" name="heroVisualMode" value="portrait" checked />
+                  👤 Hiện Ảnh Profile cá nhân ở Hero (Khuyên dùng)
+                </label>
+                <label class="cat-check">
+                  <input type="radio" name="heroVisualMode" value="cr3w" />
+                  📺 Hiện Banner CRT của CR3W ở Hero
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="layout-intro">
+            <div>
+              <span class="block-label" style="margin-bottom:6px;">SẮP XẾP THỨ TỰ CÁC MỤC TRÊN TRANG</span>
+              <p class="field-tip">
+                Kéo thả biểu tượng <code>⋮⋮</code> hoặc bấm nút <strong>↑ / ↓</strong> để đổi vị trí các mục (Projects, Profile, TV Credits, CR3W...). Thanh điều hướng phía trên cũng sẽ tự động cập nhật theo đúng thứ tự mới!
+              </p>
+            </div>
+            <div class="layout-presets">
+              <button type="button" class="mini-btn" data-layout-preset="cinema">🎬 Mặc định</button>
+              <button type="button" class="mini-btn" data-layout-preset="profile">👤 Profile trước</button>
+              <button type="button" class="mini-btn" data-layout-preset="projects">🎞 Dự án trước</button>
+            </div>
+          </div>
+
+          <div class="layout-list" id="studioLayoutList"></div>
+        </div>
+
+        <!-- TAB 4: Publish / Export / Settings -->
         <div class="studio-pane" id="studioPaneStorage">
           <div class="storage-grid">
             <div class="storage-card">

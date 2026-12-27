@@ -4,9 +4,66 @@ function cloneData(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
+const DEFAULT_SECTIONS = [
+  { id: "featured", label: "Featured Project (Phim nổi bật)", navLabel: "Featured", visible: true },
+  { id: "work", label: "Selected Works (Danh sách dự án)", navLabel: "Selected Works", visible: true },
+  { id: "credits", label: "TV Show Credits (Zoom Media)", navLabel: "TV Credits", visible: true },
+  { id: "about", label: "Profile & Experience (Hồ sơ cá nhân)", navLabel: "Profile", visible: true },
+  { id: "cr3w", label: "CR3W Production (Nhóm sản xuất)", navLabel: "CR3W", visible: true },
+  { id: "contact", label: "Contact & Booking (Liên hệ)", navLabel: "Contact", visible: true }
+];
+
+function normalizeSections(input) {
+  const byId = new Map(DEFAULT_SECTIONS.map(s => [s.id, s]));
+  const result = [];
+  const seen = new Set();
+  if (Array.isArray(input)) {
+    input.forEach(item => {
+      if (item && byId.has(item.id) && !seen.has(item.id)) {
+        const def = byId.get(item.id);
+        result.push({
+          id: def.id,
+          label: item.label || def.label,
+          navLabel: item.navLabel || def.navLabel,
+          visible: item.visible !== false
+        });
+        seen.add(def.id);
+      }
+    });
+  }
+  DEFAULT_SECTIONS.forEach(def => {
+    if (!seen.has(def.id)) {
+      result.push(cloneData(def));
+    }
+  });
+  return result;
+}
+
+const DEFAULT_PROFILE = {
+  avatar: "assets/portrait.png",
+  heroMode: "portrait",
+  caption: "LÊ THIỆN TRUNG • HCMC"
+};
+
+function normalizeProfile(input) {
+  return {
+    avatar: (input && input.avatar) || DEFAULT_PROFILE.avatar,
+    heroMode: input && input.heroMode === "cr3w" ? "cr3w" : "portrait",
+    caption: (input && input.caption) || DEFAULT_PROFILE.caption
+  };
+}
+
 const DEFAULT_CONFIG = cloneData(
-  window.PORTFOLIO_CONFIG || { featuredProjectId: "", hideStudioButton: false, projects: [] }
+  window.PORTFOLIO_CONFIG || {
+    featuredProjectId: "",
+    hideStudioButton: false,
+    profile: DEFAULT_PROFILE,
+    sections: DEFAULT_SECTIONS,
+    projects: []
+  }
 );
+DEFAULT_CONFIG.sections = normalizeSections(DEFAULT_CONFIG.sections);
+DEFAULT_CONFIG.profile = normalizeProfile(DEFAULT_CONFIG.profile);
 
 function loadState() {
   try {
@@ -17,6 +74,8 @@ function loadState() {
         return {
           featuredProjectId: parsed.featuredProjectId || (parsed.projects[0] && parsed.projects[0].id) || "",
           hideStudioButton: Boolean(parsed.hideStudioButton),
+          profile: normalizeProfile(parsed.profile),
+          sections: normalizeSections(parsed.sections),
           projects: parsed.projects
         };
       }
@@ -72,7 +131,11 @@ const studioTabs = document.querySelectorAll(".studio-tab");
 const studioSearchInput = document.getElementById("studioSearchInput");
 const studioCatFilter = document.getElementById("studioCatFilter");
 const studioProjectList = document.getElementById("studioProjectList");
+const studioLayoutList = document.getElementById("studioLayoutList");
 const studioNewProjectBtn = document.getElementById("studioNewProjectBtn");
+const sectionsContainer = document.getElementById("sectionsContainer");
+const desktopNavLinks = document.getElementById("desktopNavLinks");
+const mobileNavLinks = document.getElementById("mobileNavLinks");
 const toggleHideStudioBtn = document.getElementById("toggleHideStudioBtn");
 
 // Form refs
@@ -497,12 +560,113 @@ function renderProjects(filter = activeFilter) {
   });
 }
 
+function applySectionLayout() {
+  if (!sectionsContainer) return;
+  const sections = normalizeSections(state.sections);
+  state.sections = sections;
+
+  sections.forEach(sec => {
+    const el = document.getElementById(sec.id);
+    if (!el) return;
+    el.classList.toggle("section-hidden", sec.visible === false);
+    sectionsContainer.appendChild(el);
+  });
+
+  const visibleSections = sections.filter(s => s.visible !== false);
+
+  if (desktopNavLinks) {
+    desktopNavLinks.innerHTML = visibleSections
+      .map(s => `<a href="#${escapeHtml(s.id)}">${escapeHtml(s.navLabel)}</a>`)
+      .join("");
+  }
+
+  if (mobileNavLinks) {
+    mobileNavLinks.innerHTML = visibleSections
+      .map(
+        (s, idx) =>
+          `<a href="#${escapeHtml(s.id)}" class="mobile-link">${String(idx + 1).padStart(2, "0")}. ${escapeHtml(s.navLabel)}</a>`
+      )
+      .join("");
+    mobileNavLinks.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        mobileNav.setAttribute("aria-hidden", "true");
+      });
+    });
+  }
+}
+
+const studioProfilePreview = document.getElementById("studioProfilePreview");
+const studioProfileAvatarInput = document.getElementById("studioProfileAvatarInput");
+const studioProfileFile = document.getElementById("studioProfileFile");
+const headerAvatarImg = document.getElementById("headerAvatarImg");
+const aboutPortraitImg = document.getElementById("aboutPortraitImg");
+const heroScreenWrap = document.getElementById("heroScreenWrap");
+const heroPortraitCaption = document.getElementById("heroPortraitCaption");
+
+function applyProfileVisuals() {
+  const prof = normalizeProfile(state.profile);
+  state.profile = prof;
+
+  if (headerAvatarImg) headerAvatarImg.src = prof.avatar;
+  if (aboutPortraitImg) aboutPortraitImg.src = prof.avatar;
+  if (studioProfilePreview) studioProfilePreview.src = prof.avatar;
+  if (studioProfileAvatarInput && document.activeElement !== studioProfileAvatarInput) {
+    studioProfileAvatarInput.value = prof.avatar;
+  }
+  document.querySelectorAll('input[name="heroVisualMode"]').forEach(r => {
+    r.checked = r.value === prof.heroMode;
+  });
+
+  if (crtCard && heroScreenWrap) {
+    if (prof.heroMode === "cr3w") {
+      crtCard.classList.remove("crt-portrait-card");
+      crtCard.classList.add("crt-banner-mode");
+      heroScreenWrap.innerHTML = `
+        <img src="assets/cr3w-banner.png" alt="CR3W Production CRT Banner" class="crt-banner-img" />
+        <div class="crt-hud-top">
+          <span>CH-01 // AV</span>
+          <span>24FPS</span>
+        </div>
+      `;
+      if (heroPortraitCaption) heroPortraitCaption.textContent = "CR3W PRODUCTION";
+    } else {
+      crtCard.classList.add("crt-portrait-card");
+      crtCard.classList.remove("crt-banner-mode");
+      heroScreenWrap.innerHTML = `
+        <img
+          src="${escapeHtml(prof.avatar)}"
+          alt="Lê Thiện Trung — Director, Editor, DOP & Gaffer"
+          class="crt-portrait-img"
+          id="heroProfileImg"
+        />
+        <div class="crt-hud-top">
+          <span>REC // ISO 800</span>
+          <span>24FPS</span>
+        </div>
+        <a href="#cr3w" class="hero-cr3w-chip" title="Xem nhóm CR3W Production">
+          <img src="assets/cr3w-logo.jpg" alt="CR3W" />
+          <div>
+            <strong>CR3W PRODUCTION</strong>
+            <span>MEMBER • EST. 2022</span>
+          </div>
+        </a>
+      `;
+      if (heroPortraitCaption) heroPortraitCaption.textContent = prof.caption || "LÊ THIỆN TRUNG • HCMC";
+    }
+  }
+}
+
 function renderAll() {
+  applyProfileVisuals();
+  applySectionLayout();
   updateCounts();
   renderFeatured();
   renderProjects(activeFilter);
   if (studioBg.classList.contains("open")) {
     renderStudioList();
+    renderStudioLayoutList();
   }
 }
 
@@ -716,8 +880,10 @@ function switchStudioTab(tabName) {
   studioTabs.forEach(t => t.classList.toggle("active", t.dataset.studioTab === tabName));
   document.getElementById("studioPaneList").classList.toggle("active", tabName === "list");
   document.getElementById("studioPaneForm").classList.toggle("active", tabName === "form");
+  document.getElementById("studioPaneLayout").classList.toggle("active", tabName === "layout");
   document.getElementById("studioPaneStorage").classList.toggle("active", tabName === "storage");
   if (tabName === "list") renderStudioList();
+  if (tabName === "layout") renderStudioLayoutList();
 }
 
 function openStudio(initialTab = "list") {
@@ -727,6 +893,7 @@ function openStudio(initialTab = "list") {
   document.body.style.overflow = "hidden";
   switchStudioTab(initialTab);
   renderStudioList();
+  renderStudioLayoutList();
 }
 
 function closeStudio() {
@@ -861,6 +1028,152 @@ function renderStudioList() {
 
 studioSearchInput.addEventListener("input", renderStudioList);
 studioCatFilter.addEventListener("change", renderStudioList);
+
+// Layout / Section Reorder UI (Drag & Drop + Up/Down + Show/Hide + Presets)
+let draggedSecIndex = null;
+
+function renderStudioLayoutList() {
+  if (!studioLayoutList) return;
+  const sections = normalizeSections(state.sections);
+  state.sections = sections;
+  studioLayoutList.innerHTML = "";
+
+  sections.forEach((sec, idx) => {
+    const row = document.createElement("div");
+    row.className = `layout-row ${sec.visible === false ? "is-hidden-sec" : ""}`;
+    row.draggable = true;
+    row.dataset.secIdx = String(idx);
+
+    row.innerHTML = `
+      <div class="drag-handle" title="Kéo thả để sắp xếp">⋮⋮</div>
+      <div class="layout-order-num">${String(idx + 1).padStart(2, "0")}</div>
+      <div class="layout-row-info">
+        <strong>${escapeHtml(sec.label)}</strong>
+        <span>#${escapeHtml(sec.id)} · ${sec.visible === false ? "Đang ẩn khỏi trang" : "Đang hiển thị trên trang"}</span>
+      </div>
+      <div class="layout-row-actions">
+        <button type="button" class="mini-btn" data-sec-act="up" title="Đưa mục lên" ${idx === 0 ? "disabled" : ""}>↑</button>
+        <button type="button" class="mini-btn" data-sec-act="down" title="Đưa mục xuống" ${idx === sections.length - 1 ? "disabled" : ""}>↓</button>
+        <button type="button" class="mini-btn ${sec.visible === false ? "vis-off" : "is-pinned"}" data-sec-act="toggle">
+          ${sec.visible === false ? "✕ Đang ẩn" : "👁 Hiển thị"}
+        </button>
+      </div>
+    `;
+
+    row.addEventListener("dragstart", () => {
+      draggedSecIndex = idx;
+      row.classList.add("dragging");
+    });
+
+    row.addEventListener("dragend", () => {
+      draggedSecIndex = null;
+      row.classList.remove("dragging");
+      studioLayoutList.querySelectorAll(".layout-row").forEach(r => r.classList.remove("drag-over"));
+    });
+
+    row.addEventListener("dragover", e => {
+      e.preventDefault();
+      if (draggedSecIndex !== null && draggedSecIndex !== idx) {
+        row.classList.add("drag-over");
+      }
+    });
+
+    row.addEventListener("dragleave", () => {
+      row.classList.remove("drag-over");
+    });
+
+    row.addEventListener("drop", e => {
+      e.preventDefault();
+      row.classList.remove("drag-over");
+      if (draggedSecIndex === null || draggedSecIndex === idx) return;
+      const [moved] = state.sections.splice(draggedSecIndex, 1);
+      state.sections.splice(idx, 0, moved);
+      persistAll(`Đã chuyển "${moved.navLabel}" sang vị trí #${idx + 1}`);
+    });
+
+    row.querySelector('[data-sec-act="up"]').addEventListener("click", () => {
+      if (idx > 0) {
+        const tmp = state.sections[idx - 1];
+        state.sections[idx - 1] = state.sections[idx];
+        state.sections[idx] = tmp;
+        persistAll(`Đã đưa "${sec.navLabel}" lên vị trí #${idx}`);
+      }
+    });
+
+    row.querySelector('[data-sec-act="down"]').addEventListener("click", () => {
+      if (idx < state.sections.length - 1) {
+        const tmp = state.sections[idx + 1];
+        state.sections[idx + 1] = state.sections[idx];
+        state.sections[idx] = tmp;
+        persistAll(`Đã đưa "${sec.navLabel}" xuống vị trí #${idx + 2}`);
+      }
+    });
+
+    row.querySelector('[data-sec-act="toggle"]').addEventListener("click", () => {
+      state.sections[idx].visible = state.sections[idx].visible === false;
+      persistAll(
+        state.sections[idx].visible
+          ? `Đã bật hiển thị mục "${sec.navLabel}"`
+          : `Đã tạm ẩn mục "${sec.navLabel}"`
+      );
+    });
+
+    studioLayoutList.appendChild(row);
+  });
+}
+
+const LAYOUT_PRESETS = {
+  cinema: ["featured", "work", "credits", "about", "cr3w", "contact"],
+  profile: ["about", "work", "featured", "credits", "cr3w", "contact"],
+  projects: ["work", "featured", "cr3w", "credits", "about", "contact"]
+};
+
+document.querySelectorAll("[data-layout-preset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const order = LAYOUT_PRESETS[btn.dataset.layoutPreset];
+    if (!order) return;
+    const map = new Map(normalizeSections(state.sections).map(s => [s.id, s]));
+    state.sections = order.map(id => ({ ...map.get(id), visible: true }));
+    persistAll("Đã áp dụng bố cục mới cho trang!");
+  });
+});
+
+if (studioProfileAvatarInput) {
+  studioProfileAvatarInput.addEventListener("change", () => {
+    const val = (studioProfileAvatarInput.value || "").trim();
+    if (!val) return;
+    state.profile = normalizeProfile({ ...state.profile, avatar: val });
+    persistAll("Đã cập nhật ảnh Profile cá nhân!");
+  });
+}
+
+if (studioProfileFile) {
+  studioProfileFile.addEventListener("change", async e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    showToast("Đang tải ảnh Profile...");
+    try {
+      const path = await handleImageFileUpload(file);
+      state.profile = normalizeProfile({ ...state.profile, avatar: path, heroMode: "portrait" });
+      await persistAll("Đã đổi ảnh Profile mới!");
+    } catch {
+      showToast("Không đọc được file ảnh này.");
+    }
+    studioProfileFile.value = "";
+  });
+}
+
+document.querySelectorAll('input[name="heroVisualMode"]').forEach(radio => {
+  radio.addEventListener("change", () => {
+    if (!radio.checked) return;
+    state.profile = normalizeProfile({ ...state.profile, heroMode: radio.value });
+    persistAll(
+      radio.value === "portrait"
+        ? "Đã đặt Ảnh Profile cá nhân làm ảnh chính đầu trang!"
+        : "Đã chuyển Hero sang Banner CR3W!"
+    );
+  });
+});
 
 // Editor Form helpers
 function renderFormCoverPreview() {
@@ -1157,6 +1470,8 @@ importJsonInput.addEventListener("change", async e => {
     state = {
       featuredProjectId: parsed.featuredProjectId || (parsed.projects[0] && parsed.projects[0].id) || "",
       hideStudioButton: Boolean(parsed.hideStudioButton),
+      profile: normalizeProfile(parsed.profile),
+      sections: normalizeSections(parsed.sections),
       projects: parsed.projects
     };
     await persistAll(`Đã nhập thành công ${state.projects.length} dự án!`);

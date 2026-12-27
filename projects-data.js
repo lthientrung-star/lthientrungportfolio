@@ -1,6 +1,49 @@
 window.PORTFOLIO_CONFIG = {
   "featuredProjectId": "nmccn",
   "hideStudioButton": true,
+  "profile": {
+    "avatar": "assets/portrait.png",
+    "heroMode": "portrait",
+    "caption": "LÊ THIỆN TRUNG • HCMC"
+  },
+  "sections": [
+    {
+      "id": "featured",
+      "label": "Featured Project (Phim nổi bật)",
+      "navLabel": "Featured",
+      "visible": true
+    },
+    {
+      "id": "work",
+      "label": "Selected Works (Danh sách dự án)",
+      "navLabel": "Selected Works",
+      "visible": true
+    },
+    {
+      "id": "credits",
+      "label": "TV Show Credits (Zoom Media)",
+      "navLabel": "TV Credits",
+      "visible": true
+    },
+    {
+      "id": "about",
+      "label": "Profile & Experience (Hồ sơ cá nhân)",
+      "navLabel": "Profile",
+      "visible": true
+    },
+    {
+      "id": "cr3w",
+      "label": "CR3W Production (Nhóm sản xuất)",
+      "navLabel": "CR3W",
+      "visible": true
+    },
+    {
+      "id": "contact",
+      "label": "Contact & Booking (Liên hệ)",
+      "navLabel": "Contact",
+      "visible": true
+    }
+  ],
   "projects": [
     {
       "id": "nmccn",
